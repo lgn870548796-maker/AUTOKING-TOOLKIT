@@ -52,7 +52,7 @@
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M3 19.5 10 10h12l7 9.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 22.5H29" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M7 24.5h0m18 0h0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
       <div><strong>AUTOKING</strong><span>VEHICLE BULLETIN DATABASE</span></div>
     </div>
-    <div class="header-actions"><span class="header-pill"><span class="online-dot"></span> 资料查询系统 V2.0</span><button class="head-help" id="helpBtn" type="button">使用指南 <span aria-hidden="true">↗</span></button></div>
+    <div class="header-actions"><span class="header-pill"><span class="online-dot"></span> 资料查询系统 V2.1</span><button class="head-help" id="helpBtn" type="button">使用指南 <span aria-hidden="true">↗</span></button></div>
   </div>
 </header>
 <main class="page">
@@ -73,12 +73,12 @@
     </div>
     <div class="filter-grid quick-grid">
       <label class="filter"><span>车型系列</span><select data-filter="series" id="filterSeries"><option value="">所有车型</option></select></label>
-      <label class="filter"><span>车辆类型</span><select data-filter="type" id="filterType"><option value="">所有类型</option></select></label>
-      <label class="filter"><span>车辆类别</span><select data-filter="category"><option value="">整车和底盘</option></select></label>
-      <label class="filter"><span>总质量 GVW</span><select data-filter="gvw" id="filterGVW"><option value="">不限总质量</option></select></label>
       <label class="filter"><span>发动机 / 电机型号</span><select data-filter="engine"><option value="">全部发动机 / 电机</option></select></label>
       <label class="filter"><span>驾驶室</span><select data-filter="cab"><option value="">所有驾驶室</option></select></label>
       <label class="filter"><span>轴距</span><select data-filter="wheelbase" id="filterWheelbase"><option value="">所有轴距</option></select></label>
+      <label class="filter"><span>车辆类型</span><select data-filter="type" id="filterType"><option value="">所有类型</option></select></label>
+      <label class="filter"><span>车辆类别</span><select data-filter="category"><option value="">整车和底盘</option></select></label>
+      <label class="filter"><span>总质量 GVW</span><select data-filter="gvw" id="filterGVW"><option value="">不限总质量</option></select></label>
       <label class="filter"><span>驱动形式</span><select data-filter="drive" id="filterDrive"><option value="">全部驱动</option></select></label>
     </div>
     <details class="advanced" id="advancedDetails"><summary>高级筛选 <span>公告型号 · 询价记录 · 变速箱 · 板簧等</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
@@ -724,7 +724,7 @@ function initEvents(){let timeout;
  $('modalContent').addEventListener('change',e=>{if(e.target.id==='diffToggle'){diffOnly=e.target.checked;drawCompare();}});
  $('modalContent').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return closeLayer();if(e.target.closest('[data-export-compare]'))return buildExport('compare',window.__compareRecords);if(e.target.closest('[data-download]')){const type=document.querySelector('input[name="exportType"]:checked');if(!type){toast('请选择导出方式');return;}const kind=type.value;const forced=window.__forcedExport;const btn=e.target.closest('[data-download]');btn.disabled=true;btn.textContent='正在生成文件...';setTimeout(async()=>{try{await buildExport(kind,forced);}catch(err){console.error(err);toast('导出失败：'+err.message);}finally{btn.disabled=false;btn.textContent='生成 Excel 文件 ↓';}},25);}});
 }
-function init(){loadHash();$('metricRecords').textContent=records.length.toLocaleString('zh-CN');$('metricSeries').textContent=new Set(records.map(r=>r.D)).size;$('metricModels').textContent=new Set(records.map(r=>r.J)).size;$('versionInfo').textContent='庆铃 413 批 · V'+DB.version+' · '+records.length.toLocaleString()+' 条记录';initEvents();renderAll(true);}
+function init(){loadHash();$('metricRecords').textContent=records.length.toLocaleString('zh-CN');$('metricSeries').textContent=new Set(records.map(r=>r.D)).size;$('metricModels').textContent=new Set(records.map(r=>r.J)).size;$('versionInfo').textContent='庆铃 413 批 · '+records.length.toLocaleString()+' 条记录';initEvents();renderAll(true);}
 init();
 })();
 
