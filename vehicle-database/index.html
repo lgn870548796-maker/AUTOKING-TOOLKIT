@@ -38,12 +38,10 @@
 .archive-tag,.quoted-tag {display:block;width:fit-content;margin-top:4px;font-size:11px;font-weight:600}
 .archive-tag {color:#75552b;background:#faf3df;border-radius:4px;padding:1px 5px}
 .quoted-tag {color:#006e67}
-.collection-tools {display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:15px}
-.collection-tools .filter {min-width:130px;flex:1}
-.collection-tools .filter select {height:38px}
-.collection-tools .ghost-link {height:38px;align-self:end}
-@media (min-width:1040px){.collection-tools .filter{max-width:230px}.collection-tools{justify-content:flex-start}.collection-tools .ghost-link{margin-left:auto}}
-@media (max-width:600px){.collection-tools {gap:10px}.collection-tools .filter,.collection-tools .ghost-link {flex:1 1 43%;min-width:0}.drawer-summary .fact-card{min-width:0;overflow-wrap:anywhere}.quote-top strong {font-size:16px}}
+.filter-actions {display:flex;align-items:center;gap:16px}
+.filters-head {flex-wrap:wrap;gap:6px}
+@media (min-width:801px){.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:600px){.drawer-summary .fact-card{min-width:0;overflow-wrap:anywhere}.quote-top strong {font-size:16px}}
 </style>
 </head>
 <body>
@@ -66,29 +64,30 @@
   <section class="search-panel" aria-label="车辆搜索与筛选">
     <label for="globalSearch" class="main-search-label">搜索车辆公告</label>
     <div class="search-field"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input id="globalSearch" type="search" placeholder="输入 KV100、QL1120AJMA、4HK1、4425 ..." autocomplete="off" spellcheck="false" aria-label="搜索车型、公告型号、发动机、配置及其他参数"><span class="search-hint">多个关键词以空格分隔</span><button class="clear-search" id="clearSearch" type="button" title="清空搜索" aria-label="清空搜索">×</button></div>
-    <div class="filters-head"><span><strong>快速筛选</strong><small>筛选项随结果联动</small></span><button type="button" class="ghost-link" id="resetFilters">↺ 重置全部</button></div>
-    <div class="filter-grid">
+    <div class="filters-head">
+      <span><strong>快速筛选</strong><small>筛选项随结果联动</small></span>
+      <div class="filter-actions">
+        <button id="backupBtn" type="button" class="ghost-link">询价备份与恢复</button>
+        <button type="button" class="ghost-link" id="resetFilters">↺ 重置全部</button>
+      </div>
+    </div>
+    <div class="filter-grid quick-grid">
       <label class="filter"><span>车型系列</span><select data-filter="series" id="filterSeries"><option value="">所有车型</option></select></label>
       <label class="filter"><span>车辆类型</span><select data-filter="type" id="filterType"><option value="">所有类型</option></select></label>
+      <label class="filter"><span>车辆类别</span><select data-filter="category"><option value="">整车和底盘</option></select></label>
       <label class="filter"><span>总质量 GVW</span><select data-filter="gvw" id="filterGVW"><option value="">不限总质量</option></select></label>
+      <label class="filter"><span>发动机 / 电机型号</span><select data-filter="engine"><option value="">全部发动机 / 电机</option></select></label>
+      <label class="filter"><span>驾驶室</span><select data-filter="cab"><option value="">所有驾驶室</option></select></label>
       <label class="filter"><span>轴距</span><select data-filter="wheelbase" id="filterWheelbase"><option value="">所有轴距</option></select></label>
       <label class="filter"><span>驱动形式</span><select data-filter="drive" id="filterDrive"><option value="">全部驱动</option></select></label>
-      <label class="filter"><span>能源类别</span><select data-filter="energyGroup"><option value="">全部能源</option></select></label>
     </div>
-    <div class="collection-tools">
-      <label class="filter"><span>车辆类别</span><select data-filter="category"><option value="">整车和底盘</option></select></label>
-      <label class="filter"><span>资料来源</span><select data-filter="editionSource"><option value="">全部资料</option></select></label>
-      <label class="filter"><span>询价记录</span><select data-filter="quoteState"><option value="">全部状态</option></select></label>
-      <button id="backupBtn" type="button" class="ghost-link">询价备份与恢复</button>
-    </div>
-    <details class="advanced" id="advancedDetails"><summary>高级筛选 <span>发动机 · 公告型号 · 变速箱 · 板簧等</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+    <details class="advanced" id="advancedDetails"><summary>高级筛选 <span>公告型号 · 询价记录 · 变速箱 · 板簧等</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
       <div class="filter-grid advanced-grid">
         <label class="filter"><span>动力类型</span><select data-filter="power"><option value="">全部动力</option></select></label>
         <label class="filter"><span>排放标准</span><select data-filter="emission"><option value="">全部标准</option></select></label>
-        <label class="filter"><span>发动机 / 电机型号</span><select data-filter="engine"><option value="">所有发动机</option></select></label>
         <label class="filter"><span>车辆公告型号</span><select data-filter="model"><option value="">所有型号</option></select></label>
         <label class="filter"><span>结构区分号</span><select data-filter="structure"><option value="">全部区分号</option></select></label>
-        <label class="filter"><span>驾驶室</span><select data-filter="cab"><option value="">所有驾驶室</option></select></label>
+        <label class="filter"><span>询价记录</span><select data-filter="quoteState"><option value="">全部状态</option></select></label>
         <label class="filter"><span>变速箱（标配）</span><select data-filter="transmission"><option value="">所有变速箱</option></select></label>
         <label class="filter"><span>板簧（标配）</span><select data-filter="leaf"><option value="">所有板簧</option></select></label>
         <label class="filter"><span>牌照类型</span><select data-filter="plate"><option value="">全部牌照</option></select></label>
@@ -262,8 +261,8 @@ hpq1oJkA10wsVCrDXRk61rZjEt6xRUtluCtDzdrWrFHTR+oRjfmjaK1Iy/P16h1IV+pidByZ28VoHs2o
 /* Pure matching, comparison and display helpers. All data is public technical-only content. */
 (function(root){
 'use strict';
-const keys=['series','type','gvw','wheelbase','drive','engine','model','structure','cab','transmission','leaf','plate','batch','category','energyGroup','power','emission','editionSource','quoteState'];
-const cols={series:'D',type:'G',power:'E',wheelbase:'H',drive:'I',engine:'M',model:'J',structure:'K',cab:'F',transmission:'AW',leaf:'AU',plate:'Q',batch:'AH',category:'category',energyGroup:'energyGroup',emission:'emission',editionSource:'editionSource',quoteState:'quoteState'};
+const keys=['series','type','gvw','wheelbase','drive','engine','model','structure','cab','transmission','leaf','plate','batch','category','power','emission','quoteState'];
+const cols={series:'D',type:'G',power:'E',wheelbase:'H',drive:'I',engine:'M',model:'J',structure:'K',cab:'F',transmission:'AW',leaf:'AU',plate:'Q',batch:'AH',category:'category',emission:'emission',quoteState:'quoteState'};
 function norm(v){return String(v??'').normalize('NFKC').trim().toLowerCase().replace(/×/g,'x').replace(/[‐‑–—－]/g,'-').replace(/\s+/g,'');}
 function numeric(v){const m=String(v??'').replace(/,/g,'').match(/\d+(?:\.\d+)?/);return m?Number(m[0]):NaN;}
 function display(v){if(v==null||String(v).trim()==='')return '未填写';return String(v);}
@@ -348,7 +347,7 @@ const $=id=>document.getElementById(id),escape=s=>String(s??'').replace(/&/g,'&a
 if(!DB||!L||!X){document.body.innerHTML='<div style="margin:8% auto;max-width:520px;font:16px sans-serif;line-height:1.8;padding:25px">数据文件加载失败，请确认 index.html、data.js、logic.js、xlsx.js 和 app.js 位于同一文件夹中，然后重新打开。</div>';return;}
 const records=DB.rows.map((row,i)=>{const r={__index:i};for(let j=0;j<DB.fields.length;j++)r[DB.fields[j].key]=row[j]||'';r.__search=L.norm(row.join(' '));return r;});
 const byIndex=new Map(records.map(r=>[r.__index,r]));
-const allKeys=['series','type','gvw','wheelbase','drive','engine','model','structure','cab','transmission','leaf','plate','batch','category','energyGroup','power','emission','editionSource','quoteState'];
+const allKeys=L.keys;
 const selected=new Set();
 const qState={query:'',filters:Object.fromEntries(allKeys.map(k=>[k,''])),page:1,pageSize:20,sort:'recent'};
 let filtered=records.slice();let modalMode='',detailRecord=null,toastTimer=null,diffOnly=true,showAllFields=false;
@@ -374,8 +373,8 @@ let storageAvailable = true;
 for (const r of records) {
   r.configId = configKey(r.category, r.J, r.K);
   configs.set(r.configId, r);
-  r.energyGroup = ['纯电动','纯电','氢燃料','换电'].includes(r.E) ? '新能源' : '燃油及燃气';
-  r.__search += L.norm(r.energyGroup);
+  const energyGroup = ['纯电动','纯电','氢燃料','换电'].includes(r.E) ? '新能源' : '燃油及燃气';
+  r.__search += L.norm(energyGroup);
 }
 for (const r of records) {
   if (r.category !== '整车' || !r.AG || !r.AF) continue;
