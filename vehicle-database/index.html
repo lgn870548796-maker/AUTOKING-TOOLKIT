@@ -4,73 +4,623 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e223b">
-<meta name="description" content="AUTOKING 车辆公告数据库，支持智能搜索、组合筛选、技术配置详情、三车对比、相近配置推荐及中英文 Excel 导出。">
+<meta name="description" content="AUTOKING 车辆公告数据库，按车型、发动机、驾驶室查询庆铃公告，收藏配置、对比车辆、测算散杂船运费和集装箱适配情况。">
 <title>AUTOKING 车辆公告查询系统</title>
 <style>
-:root{--navy:#10263e;--navy2:#0b1c31;--blue:#2167a8;--blue-dark:#17558f;--ink:#172d44;--muted:#6b7f93;--line:#e0e8ef;--surface:#fff;--bg:#f5f8fb;--hover:#edf5fa;--teal:#00b6b0;--shadow:0 13px 42px rgba(17,45,73,.08)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI","PingFang SC","Microsoft Yahei",Arial,sans-serif;color:var(--ink);line-height:1.48;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #87bbec;outline-offset:2px}button,select{transition:background .15s,border-color .15s,box-shadow .15s}a{color:var(--blue)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.site-header{background:#0b1e33;color:white;height:75px}.header-inner{max-width:1370px;height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 34px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{color:white;width:43px;height:43px;border:1px solid #4a6985;border-radius:12px;display:grid;place-items:center;background:#153450}.brand-mark svg{width:30px}.brand strong{display:block;font-size:21px;letter-spacing:2.4px;line-height:1.05}.brand span{display:block;font-size:9px;letter-spacing:2.1px;color:#9fc5e2;margin-top:6px;font-weight:700}.header-actions{display:flex;align-items:center;gap:29px}.header-pill{font-size:12px;color:#b6d2e9;display:flex;align-items:center;gap:9px}.online-dot{width:7px;height:7px;border-radius:50%;background:#19d1bb;box-shadow:0 0 0 3px #125a5f}.head-help{color:#e8f2fb;font-weight:600;border:0;background:none;padding:9px 0}.head-help:hover{color:#79d6e6}.page{max-width:1355px;padding:32px 34px 74px;margin:auto}.intro{position:relative;overflow:hidden;background:linear-gradient(116deg,#fff 49%,#e8f5ff 100%);border:1px solid #e3edf4;border-radius:18px;padding:32px 36px 29px;box-shadow:0 9px 28px rgba(12,45,77,.04)}.intro-top{display:flex;justify-content:space-between;align-items:center}.eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2.1px;font-weight:750;color:#4b779c}.tiny-diamond{height:7px;width:7px;background:var(--teal);transform:rotate(45deg)}.version{font-size:11px;color:#819aaf}.intro-row{display:flex;justify-content:space-between;align-items:center}.intro h1{font-size:clamp(27px,3.25vw,43px);letter-spacing:-1px;margin:15px 0 8px;font-weight:820;color:#112b45}.accent{color:var(--teal)}.intro p{font-size:13px;color:#6d8396;margin:0 0 22px;max-width:650px}.intro-graphic{width:205px;min-width:205px;margin-right:34px;opacity:.9}.intro-graphic svg{width:100%}.metrics{border-top:1px solid #e6edf4;padding-top:21px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.metric{display:flex;align-items:baseline;gap:10px;border-right:1px solid #dce8f0}.metric:last-child{border:0}.metric b{font-size:25px;letter-spacing:-.6px;color:#133556;font-variant-numeric:tabular-nums}.metric span{font-size:11px;color:#75889b;white-space:nowrap}.metric small{font-size:12px;color:#369b9e;margin-left:5px}.metric.highlight b{color:#0d958f}.metric.highlight span{color:#378985}.search-panel{margin-top:22px;padding:27px 28px 21px;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.main-search-label{display:block;font-size:15px;font-weight:750;color:#203c59;margin-bottom:12px}.search-field{border:1.5px solid #b7cfe2;border-radius:10px;display:flex;align-items:center;height:54px;background:#fafdff;padding:0 15px;gap:13px}.search-field:focus-within{border-color:#2784bf;box-shadow:0 0 0 4px #2a8fc313}.search-icon{width:21px;min-width:21px;color:#5592b4}.search-field input{outline:0!important;border:0;background:transparent;flex:1;min-width:100px;font-size:15px;color:#1d3549}.search-field input::placeholder{color:#9aabba}.search-hint{white-space:nowrap;font-size:11px;color:#a3b4c3}.clear-search{font-size:25px;line-height:1;background:none;border:0;color:#a6b5c1;display:none}.search-field:has(input:not(:placeholder-shown)) .clear-search{display:block}.filters-head{margin-top:25px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}.filters-head strong{font-size:14px}.filters-head small{color:#9aabba;font-size:11px;margin-left:11px}.ghost-link{border:0;background:none;color:#3279a5;font-size:12px;font-weight:600;padding:7px 0}.ghost-link:hover{text-decoration:underline}.filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 18px}.filter{display:flex;flex-direction:column;gap:7px;min-width:0}.filter span{font-size:11px;color:#687d91;font-weight:700}.filter select,.table-controls select{min-width:0;width:100%;height:43px;border:1px solid #e0e8ee;border-radius:8px;background:#fff;padding:0 33px 0 13px;color:#26455e;appearance:none;background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237f96aa" stroke-width="2"%3E%3Cpath d="m6 9 6 6 6-6"/%3E%3C/svg%3E');background-position:right 11px center;background-size:17px;background-repeat:no-repeat;text-overflow:ellipsis}.filter select:hover,.table-controls select:hover{border-color:#a4c7db}.filter select:focus{border-color:#2784bf}.advanced{border-top:1px solid #e9edf2;margin-top:20px;padding-top:6px}.advanced summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:38px;color:#2771a1;font-size:12px;font-weight:800}.advanced summary::-webkit-details-marker{display:none}.advanced summary span{font-size:11px;color:#92a5b5;font-weight:400}.advanced summary svg{width:17px;height:17px;margin-left:auto;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}.advanced[open] summary svg{transform:rotate(180deg)}.advanced-grid{padding:12px 0 8px}.results-section{margin-top:32px}.results-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:15px}.section-overline{font-size:10px;letter-spacing:1.7px;color:#6c96b3;font-weight:800}.results-toolbar h2{font-size:25px;letter-spacing:-.5px;margin:4px 0 5px;color:#122e47}.count-tag{background:#dcecf7;color:#196198;font-size:12px;border-radius:30px;padding:4px 10px;font-weight:800;vertical-align:middle;margin-left:7px;letter-spacing:0}.muted{color:var(--muted)}.small{font-size:12px}.results-toolbar p{margin:0}.toolbar-actions{display:flex;gap:10px;align-items:center;margin-bottom:3px}.secondary-btn,.primary-btn{border-radius:9px;font-weight:750;font-size:12px;padding:11px 16px;border:1px solid #cbdce7;background:white;color:#254d6c;white-space:nowrap;min-height:42px}.secondary-btn:hover{background:#f0f7fc;border-color:#a1bfce}.primary-btn{background:#1767a0;color:#fff;border-color:#1767a0;box-shadow:0 3px 8px rgba(18,104,159,.16)}.primary-btn:hover{background:#105485}.table-controls{background:#fff;margin-top:17px;border:1px solid var(--line);border-radius:12px 12px 0 0;display:flex;justify-content:flex-end;align-items:center;padding:10px 17px;gap:18px}.sort-controls{display:flex;gap:8px;align-items:center}.sort-controls label{font-size:11px;color:#7d8fa1;white-space:nowrap}.table-controls select{height:35px;width:auto;min-width:106px;font-size:12px;padding-left:10px;border:1px solid #e7ecf1}.table-wrap{border:1px solid var(--line);border-top:0;overflow-x:auto;background:white}.result-table{width:100%;border-collapse:collapse;min-width:870px;font-size:12px}.result-table thead{background:#f6f9fb}.result-table th{text-align:left;color:#6c8196;letter-spacing:.1px;font-size:11px;font-weight:750;padding:14px 11px;border-bottom:1px solid var(--line);white-space:nowrap}.result-table th:first-child,.result-table td:first-child{padding-left:20px;width:43px}.result-table td{padding:15px 11px;border-bottom:1px solid #eff3f6;vertical-align:middle}.result-table tbody tr:hover{background:#f6fbff}.result-table tbody tr:last-child td{border-bottom:0}.row-title{font-weight:800;color:#153754;font-size:13px}.row-sub{color:#8699a8;font-size:11px;margin-top:3px;display:block}.code-main{font-weight:750;font-size:12px;color:#214d6d}.code-sub{font-size:11px;color:#8398aa;margin-top:3px}.value-bold{font-weight:700;white-space:nowrap}.value-unit{font-size:10px;color:#9eaebc;font-weight:500}.detail-link{background:transparent;border:0;font-size:12px;color:#1674ad;font-weight:750;white-space:nowrap;padding:6px}.detail-link:hover{text-decoration:underline}.row-check{accent-color:#12699f;width:16px;height:16px;cursor:pointer}.mobile-results{display:none}.pagination{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:15px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#7b8fa1;font-size:11px}.pagination-buttons{display:flex;gap:8px}.pagination-buttons button{background:white;border:1px solid #dfebf2;color:#477492;border-radius:7px;padding:8px 12px;font-size:12px;font-weight:600}.pagination-buttons button:not(:disabled):hover{background:#eaf6fc}.legal-note{margin-top:25px;padding:17px 19px;background:#eaf2f7;border-left:3px solid #67a6c6;border-radius:6px;display:flex;align-items:flex-start;gap:12px;color:#647d91;font-size:12px;line-height:1.8}.legal-note span{color:#4a8bad;font-size:16px;font-weight:900}.legal-note strong{color:#416d86}.footer{padding:20px 34px;max-width:1355px;margin:auto;border-top:1px solid #e1e9f0;display:flex;align-items:center;justify-content:space-between;color:#a3b2c0;letter-spacing:1px;font-size:10px}.floating-selection{position:fixed;z-index:20;left:50%;bottom:23px;transform:translateX(-50%);width:min(570px,calc(100vw - 36px));box-shadow:0 13px 45px #0c273947;background:#0d263e;color:white;border:1px solid #35516a;border-radius:14px;padding:13px 19px;display:flex;justify-content:space-between;align-items:center;gap:8px}.floating-selection>div{display:flex;align-items:center;gap:10px}.selected-round{display:inline-grid;place-items:center;background:#0b8cad;color:white;width:26px;height:26px;border-radius:50%;font-weight:800}.floating-selection strong{font-size:13px}.selection-sub{color:#92aabf;font-size:11px}.float-clear{border:none;background:transparent;color:#bdd2e2;font-size:12px}.floating-selection .primary-btn{background:#18a9aa;border-color:#18a9aa}.overlay{position:fixed;inset:0;background:#0a1e32a8;z-index:40;backdrop-filter:blur(2px)}.drawer{position:fixed;top:0;right:0;height:100vh;width:min(770px,100vw);background:#fff;z-index:45;box-shadow:-20px 0 70px #0002;overflow:auto}.drawer-header{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid #e4ecf1;padding:23px 28px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.drawer-overline{font-size:10px;color:#5f99bf;letter-spacing:1.5px;font-weight:800}.drawer-header h2{font-size:23px;margin:7px 0 2px;letter-spacing:-.5px}.drawer-header p{color:#8498aa;margin:0;font-size:12px}.drawer-close,.modal-close{border:1px solid #e3eaf1;background:white;border-radius:9px;width:36px;height:36px;font-size:23px;color:#6e879a;display:grid;place-items:center;flex-shrink:0}.drawer-content{padding:22px 28px 34px}.drawer-alert{border-radius:10px;background:#fff8e9;border:1px solid #ffedc0;padding:12px 14px;color:#936624;font-size:12px}.drawer-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.fact-card{border:1px solid #e3ebf2;border-radius:10px;padding:13px 12px;min-width:0}.fact-card span{font-size:10px;color:#7f93a6;display:block;margin-bottom:8px}.fact-card b{font-size:15px;color:#1d3f5b;word-wrap:break-word}.drawer-actions{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 22px}.drawer-actions button{flex:1}.section-card{border:1px solid #e1e9ef;border-radius:11px;margin:12px 0;overflow:hidden}.section-card>summary{padding:14px 17px;background:#f6f9fc;display:flex;align-items:center;justify-content:space-between;list-style:none;font-weight:800;cursor:pointer}.section-card>summary::-webkit-details-marker{display:none}.section-card>summary:after{content:'⌄';color:#7a9bb2}.section-card[open]>summary:after{transform:rotate(180deg)}.section-card table{width:100%;border-collapse:collapse;table-layout:fixed}.section-card td{padding:10px 16px;border-top:1px solid #edf1f4;vertical-align:top;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.section-card td:first-child{color:#70869a;width:30%}.section-card td:last-child{color:#233e53;font-weight:550}.drawer-recommend{margin-top:27px}.drawer-recommend h3{font-size:17px;margin:0 0 5px}.recommend-sub{font-size:12px;color:#8498a7;margin:0 0 13px}.recommend-item{border:1px solid #dfebf1;border-radius:10px;padding:14px;margin:9px 0;display:flex;gap:14px;justify-content:space-between;align-items:center}.recommend-item strong{font-size:13px}.recommend-item p{font-size:11px;color:#7890a3;margin:5px 0}.recommend-actions{display:flex;flex-direction:column;gap:5px;align-items:flex-end}.recommend-actions button{font-size:11px;background:#edf7fb;color:#18719b;border:0;border-radius:6px;padding:7px 10px;white-space:nowrap}.match-chip{display:inline-flex;color:#07857d;background:#e8f8f4;font-size:10px;padding:3px 8px;border-radius:30px;margin-bottom:5px}.modal-host{position:fixed;z-index:45;inset:0;display:grid;place-items:center;padding:20px;pointer-events:none}.modal{width:min(1050px,100%);max-height:calc(100vh - 40px);overflow:auto;pointer-events:auto;background:white;border-radius:15px;box-shadow:0 22px 80px #071a2d55}.modal.sm{width:min(620px,100%)}.modal-head{position:sticky;top:0;z-index:2;background:#fff;padding:20px 25px;border-bottom:1px solid #e5edf3;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.modal-head h2{font-size:21px;margin:0 0 5px}.modal-head p{font-size:12px;color:#879aae;margin:0}.modal-body{padding:22px 26px 27px}.modal-actions{display:flex;flex-wrap:wrap;gap:9px}.modal-actions button{margin-left:auto}.compare-scroll{overflow:auto;border:1px solid #e1e8ed;border-radius:9px;max-height:65vh}.compare-table{border-collapse:separate;border-spacing:0;width:100%;min-width:610px;table-layout:fixed}.compare-table th,.compare-table td{padding:11px 13px;font-size:12px;border-bottom:1px solid #e9eff3;overflow-wrap:anywhere;vertical-align:top}.compare-table th{position:sticky;top:0;background:#f2f7fb;z-index:1;text-align:left;color:#31526e}.compare-table th:first-child,.compare-table td:first-child{width:170px;max-width:170px;color:#70879b}.compare-table td:not(:first-child){font-weight:580}.compare-table tr.is-diff td:not(:first-child){background:#f0f8ff}.compare-group td{background:#e6eff5!important;font-weight:800!important;color:#345a77!important}.compare-ctrl{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;margin-bottom:15px}.compare-ctrl label{display:flex;align-items:center;gap:7px;font-size:12px;color:#617d92}.compare-ctrl input{accent-color:#187aa6}.export-choice{display:flex;align-items:flex-start;gap:13px;padding:14px;border:1px solid #e0e9f0;border-radius:10px;cursor:pointer;margin-bottom:9px}.export-choice:has(input:checked){border-color:#409ac4;background:#eff8fc}.export-choice input{accent-color:#177ca9;margin-top:3px}.export-choice b{display:block;font-size:13px;margin-bottom:5px}.export-choice span{font-size:12px;color:#8196a8}.export-choices-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.export-choices-footer span{font-size:11px;color:#7e93a4}.toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,25px);background:#163a55;color:white;padding:12px 18px;border-radius:9px;box-shadow:0 10px 35px #041f3e52;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-size:12px;max-width:min(450px,calc(100vw - 30px));text-align:center}.toast.visible{opacity:1;transform:translate(-50%,0)}.empty{padding:54px 24px;text-align:center;color:#72899b}.empty strong{color:#275270;display:block;font-size:18px;margin-bottom:7px}.empty .empty-icon{font-size:33px;margin-bottom:8px;color:#8cb6c9}.help-content{font-size:13px;color:#4e6c83;line-height:1.9}.help-content h3{font-size:14px;color:#173b58;margin:18px 0 4px}.help-content code{background:#eaf3f7;padding:2px 5px;border-radius:4px;color:#156b91}.help-content p{margin:6px 0}.help-content .warn{background:#fff5e5;border-radius:8px;padding:12px;color:#865d18}@media(min-width:1280px){.filter-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.advanced-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.result-table td:nth-child(2){min-width:175px}.result-table td:nth-child(3){min-width:210px}}@media(max-width:800px){.intro-graphic{display:none}.intro{padding:24px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border:0}.metric{padding-right:7px}.header-inner{padding:0 20px}.page{padding:22px 18px 55px}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.search-panel{padding:21px}.toolbar-actions{flex-wrap:wrap}.results-toolbar{align-items:flex-start}.results-toolbar h2{font-size:22px}.result-table{min-width:760px}.selection-sub{display:none}.intro h1{font-size:30px}}@media(max-width:620px){.header-pill{display:none}.site-header{height:68px}.brand strong{font-size:18px}.brand span{font-size:8px}.head-help{font-size:12px}.header-actions{gap:12px}.intro{padding:22px 20px}.intro h1{font-size:27px;margin-top:12px}.intro p{font-size:12px;line-height:1.7}.metrics{gap:11px}.metric{display:block}.metric b{font-size:23px;display:block}.metric span{font-size:10px}.search-panel{padding:20px 16px}.search-hint{display:none}.search-field input{font-size:13px}.filter-grid{gap:10px}.filter select{font-size:12px;padding-left:9px}.filters-head small{display:none}.advanced summary span{display:none}.results-toolbar{flex-direction:column;gap:15px}.toolbar-actions{width:100%;gap:8px}.toolbar-actions button{flex:1}.table-wrap{display:none}.mobile-results{display:grid;background:transparent;border:0;gap:11px;margin-top:10px}.table-controls{border-radius:11px}.mobile-card{background:white;border:1px solid #dee9f0;border-radius:12px;padding:17px}.mobile-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.mobile-card .code-main{margin-top:9px;font-size:12px}.mobile-card .code-sub{margin-top:2px}.mobile-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;border-top:1px solid #eaf0f3;border-bottom:1px solid #eaf0f3;margin:14px 0;padding:12px 0}.mobile-card-grid span{color:#8ca1ae;font-size:10px;display:block;margin-bottom:5px}.mobile-card-grid b{font-size:11px;display:block;overflow-wrap:anywhere}.mobile-card-bottom{display:flex;align-items:center;justify-content:space-between}.mobile-card-bottom label{display:flex;gap:6px;align-items:center;font-size:11px;color:#70899c}.pagination{border-radius:11px;margin-top:10px}.drawer-header{padding:18px}.drawer-content{padding:18px}.drawer-summary{grid-template-columns:repeat(2,1fr)}.drawer-actions button{font-size:11px}.section-card td:first-child{width:36%}.recommend-item{align-items:stretch}.recommend-actions{justify-content:center}.modal-host{padding:7px}.modal{max-height:calc(100vh - 14px);border-radius:12px}.modal-head{padding:15px}.modal-body{padding:15px}.export-choices-footer{align-items:stretch;flex-direction:column}.export-choices-footer .primary-btn{width:100%}.footer{padding:16px 19px;display:block}.footer span{display:block;margin-bottom:5px}.floating-selection{padding:12px}.floating-selection strong{font-size:11px}}
+/* AUTOKING vehicle desk */
+:root {
+  --ink:#13253f;
+  --muted:#65758b;
+  --line:#dfe6ef;
+  --blue:#145ce0;
+  --blue-dark:#0d4bc4;
+  --soft:#edf4ff;
+  --teal:#007a69;
+  --navy:#102b4c;
+  --shadow:0 2px 5px #10295405, 0 6px 18px #10295404;
+  font:14px/1.55 "Inter","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif;
+  color:var(--ink);
+  background:#f3f6fa;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p {margin:0}
+button,input,select,textarea {font:inherit;color:inherit}
+button,a,summary,select,input[type=checkbox] {cursor:pointer}
+button {display:inline-flex;gap:7px;align-items:center;justify-content:center;background:transparent;border:0;padding:0;transition:background-color .15s,color .15s,border-color .15s}
+button:disabled {opacity:.46;cursor:default}
+a {color:var(--blue);text-decoration:none}
+a:hover {text-decoration:underline}
+button:focus-visible,a:focus-visible,summary:focus-visible {outline:3px solid #77a8ff;outline-offset:3px}
+input[type=checkbox],input[type=radio] {accent-color:var(--blue);margin:0}
+input[type=search]::-webkit-search-cancel-button {display:none}
+h1,h2,h3 {font-weight:700;line-height:1.35}
+h2 {font-size:17px}
+h3 {font-size:15px}
+small {font-size:12px;font-weight:400}
+.muted,.small {font-size:12px;color:var(--muted)}
+.sr-only,.symbols {position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.ico {width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.icon-btn,.drawer-close,.modal-close {display:inline-grid;place-items:center;width:34px;height:34px;flex:none;color:#637794;border:0;background:transparent;border-radius:7px}
+.icon-btn:hover,.drawer-close:hover,.modal-close:hover {background:var(--soft);color:var(--blue)}
+.primary-btn,.secondary-btn {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 15px;border-radius:7px;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap}
+.primary-btn {background:var(--blue);color:#fff;border:1px solid var(--blue);box-shadow:0 1px 2px #12369918}
+.primary-btn:hover:enabled {background:var(--blue-dark);border-color:var(--blue-dark)}
+.secondary-btn {background:white;border:1px solid #d7dfeb;color:#314661}
+.secondary-btn:hover:not(:disabled) {background:#f6f9ff;border-color:#a3bee9;color:var(--blue);text-decoration:none}
+.primary-btn .ico,.secondary-btn .ico {width:16px;height:16px}
+.ghost-link {font-size:13px;color:var(--blue);font-weight:500;gap:5px;min-height:28px}
+.ghost-link:hover {color:var(--blue-dark);text-decoration:underline}
+.frame {width:min(92%,1460px);margin-inline:auto}
+.site-header {position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid var(--line)}
+.header-inner,.main-nav,.utilities,.brand {display:flex;align-items:center}
+.header-inner {height:68px;gap:clamp(30px,5vw,84px)}
+.brand {gap:7px;font:bold italic 23px/1 Arial,sans-serif;font-weight:1000;letter-spacing:-.9px;color:#102a55}
+.brand:hover {text-decoration:none}
+.main-nav {height:100%;gap:clamp(18px,2.4vw,42px)}
+.main-nav button {height:100%;color:#48596f;position:relative;font-size:15px;gap:8px;font-weight:550;white-space:nowrap}
+.main-nav button[aria-current],.main-nav button:hover,.utilities button:hover {color:var(--blue)}
+.main-nav button[aria-current] {font-weight:700}
+.main-nav button[aria-current]:after {content:"";position:absolute;bottom:-1px;inset-inline:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.main-nav .ico {width:19px;height:19px}
+.nav-count {font-size:11px;padding:1px 6px;border-radius:15px;color:var(--blue);background:var(--soft)}
+.utilities {margin-left:auto;gap:18px}
+.utilities button {white-space:nowrap;font-size:13px;color:#51647e;gap:6px;min-height:36px}
+.utilities button+button:before {content:"";height:16px;width:1px;background:var(--line);margin-right:12px}
+.page {padding-block:22px 44px}
+.panel {border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.hero {
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;
+  padding:24px clamp(26px,2.5vw,40px);height:clamp(185px,14.5vw,216px);
+  color:white;background:linear-gradient(110deg,#061d43,#0a3473 55%,#021638);
+}
+.hero:before,.hero:after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero:before {
+  background:url("port-truck.webp") right center/auto 103% no-repeat;
+  mask-image:linear-gradient(90deg,transparent,black 22%);
+  left:auto;width:min(100%,clamp(572px,44.8vw,668px));
+}
+.hero:after {
+  background:linear-gradient(90deg,#071f48aa,transparent 60%),linear-gradient(120deg,transparent 37%,#4984e110 37%,transparent 49%);
+}
+.headline,.metrics,.search-field {display:flex;align-items:center}
+.headline {gap:16px}
+h1 {font-size:clamp(26px,2vw,32px);letter-spacing:.6px}
+#versionInfo {border:1px solid #c4d9ff54;font-weight:500;font-size:12px;border-radius:5px;color:#e0ecff;background:#adceff19;padding:2px 9px;letter-spacing:.2px}
+.metrics {margin:8px 0 20px;gap:16px;font-size:13px;color:#c1d3ed}
+.metrics b {color:white;font-size:15px;font-weight:650;margin-right:2px}
+.metrics span+span {position:relative;padding-left:16px}
+.metrics span+span:before {content:"";position:absolute;left:0;top:5px;height:12px;border-left:1px solid #aac3e75c}
+.search-field {width:min(53%,660px);height:48px;padding:5px 5px 5px 16px;background:white;color:var(--ink);border-radius:9px;gap:10px;box-shadow:0 4px 15px #00143a2b}
+.search-field:focus-within {box-shadow:0 0 0 3px #6ea6ff99}
+.search-field>.ico,.lookup-input>.ico {width:20px;height:20px;color:#7489a5}
+.search-field input,.lookup-input input {background:transparent;border:0;outline:none;min-width:0;flex:1;padding:0;font-size:14px}
+input::placeholder {color:#8190a5}
+.search-field .primary-btn {height:100%;font-size:14px;padding:0 26px}
+.hero.personal {height:auto;background:#fff;color:var(--ink);display:grid;grid-template-columns:1fr 46%;row-gap:6px;padding-block:22px;border-bottom:1px solid var(--line)}
+.hero.personal:before,.hero.personal:after {display:none}
+.personal .search-field {box-shadow:none;border:1px solid #cfdbeb;width:100%;grid-area:1 / 2 / 3 / 3;align-self:center}
+.personal .search-field:focus-within {border-color:var(--blue)}
+.personal h1 {font-size:24px}
+#collectionNote {font-size:13px;color:var(--muted)}
+.filter-block {padding:17px 26px 22px}
+.filters-head,.filter-actions,.results-toolbar,.toolbar-actions,.pagination,.pagination-buttons,.row-actions,.mobile-card-head,.mobile-card-bottom,.detail-head-actions,.detail-freight,.detail-freight>div,.block-title,.freight-header,.fit-title,.clearance-row,.freight-footer {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.filters-head h2,.results-toolbar h2,.freight-header h2,.fit-title>div,.row-title {display:flex;align-items:center;gap:8px}
+.filters-head h2 {font-size:16px}
+.filters-head h2 .ico,.freight-header h2 .ico {color:var(--blue);stroke-width:2}
+.filter-actions {gap:17px}
+.filter-actions button {font-size:13px;gap:5px}
+#resetFilters {color:#576b84}
+#resetFilters:hover {color:var(--blue)}
+#advancedToggle {color:var(--blue);font-weight:550;border-left:1px solid var(--line);padding-left:17px;line-height:16px}
+#advancedToggle[aria-expanded=true] .ico {transform:rotate(180deg)}
+#moreCount:empty {display:none}
+.filter-actions .ico {width:16px;height:16px}
+.filter-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;margin-top:11px}
+.advanced-grid {padding-top:15px;border-top:1px dashed var(--line);margin-top:17px}
+.filter {display:flex;flex-direction:column;min-width:0;gap:5px}
+.filter>span,.number-grid label {font-size:13px;font-weight:500;color:#465975}
+select,.number-grid input,.clearance-row input,.lookup-input {
+  width:100%;background-color:white;color:var(--ink);height:39px;min-width:0;border:1px solid #d4deea;
+  padding:0 12px;border-radius:7px;font-size:14px;font-weight:400;transition:border-color .15s,box-shadow .15s;
+}
+select {appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23677994' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:right 11px center;background-repeat:no-repeat;text-overflow:ellipsis}
+select:hover,.number-grid input:hover,.clearance-row input:hover,.lookup-input:hover {border-color:#9cb4d4}
+select:focus,.number-grid input:focus,.clearance-row input:focus,.lookup-input:focus-within {outline:0;border-color:#3879e4;box-shadow:0 0 0 3px #2260d814}
+.filter select.chosen {color:#1555c7;background-color:#f5f9ff;border-color:#a7c5fb;font-weight:550}
+.results-section {margin-top:18px;scroll-margin-top:86px}
+.results-toolbar {padding:16px 24px;min-height:66px}
+#resultCount {font-size:13px;font-weight:650;padding:1px 9px;background:#edf4ff;color:#145bd8;border-radius:6px}
+.toolbar-actions select,.pagination-buttons select {width:auto;height:36px;font-size:13px;color:#455775}
+.toolbar-actions select {border-color:transparent}
+.table-wrap {overflow:auto}
+.result-table {border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+.result-table th {font-size:13px;font-weight:550;color:#526580;border-block:1px solid #e4ebf3;padding:11px 10px;background:#f6f8fc;white-space:nowrap}
+.result-table small {font-size:11px;color:#697e9a}
+.result-table td {font-size:14px;padding:13px 10px;border-bottom:1px solid #e9edf4;font-weight:500;overflow-wrap:anywhere}
+.result-table tbody tr {cursor:pointer}
+.result-table tbody tr:hover {background:#f7faff}
+.result-table tbody .selected-row {background:#eff6ff}
+.result-table .col-check {text-align:center;width:6%}
+.result-table th:nth-child(2) {width:17%}
+.result-table th:nth-child(3) {width:20%}
+.result-table th:nth-child(4) {width:16%}
+.result-table th:nth-child(5),.result-table th:nth-child(6) {width:9%}
+.result-table .col-ops {text-align:center;width:12%}
+.row-check {width:16px;height:16px;vertical-align:middle}
+.row-title {font-size:15px;font-weight:700;flex-wrap:wrap;gap:7px;line-height:1.35}
+.kind {font-weight:550;font-size:11px;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.kind.chassis {background:#edf3ff;color:#295ec1}
+.kind.complete {background:#e5f7f1;color:#057460}
+.row-sub,time {display:block;font-size:12px;font-weight:400;margin-top:4px;color:var(--muted)}
+.code-main {font-size:14px;line-height:1.4;font-weight:600;letter-spacing:.1px;overflow-wrap:anywhere}
+.row-actions {justify-content:center;gap:10px}
+.row-actions .icon-btn {color:#8192a9}
+.save-btn .ico {width:19px;height:19px}
+.save-btn:hover,.row-actions .save-btn:hover {color:#cf8200;background:#fffaeb}
+.save-btn[aria-pressed=true] .ico {color:#ed9f10;fill:#ffbd31}
+.detail-link,.measure-btn {white-space:nowrap;color:var(--blue);font-size:13px;font-weight:600;gap:3px;min-height:34px}
+.measure-btn {gap:6px;font-size:14px;font-weight:550}
+.measure-btn .ico,.detail-link .ico {width:16px;height:16px}
+.detail-link:hover,.measure-btn:hover {text-decoration:underline}
+.pagination {padding:14px 24px;color:var(--muted);font-size:13px}
+.pagination-buttons button {font-size:13px;border:1px solid #d7dfeb;padding:7px 12px;border-radius:6px;height:36px}
+.pagination-buttons button:hover:enabled {color:var(--blue);border-color:var(--blue)}
+.mobile-results {display:none}
+.empty,.loading-message {padding:45px 22px;text-align:center;color:#637792}
+.empty strong {display:block;font-size:17px;color:var(--ink);margin:8px}
+.empty>.ico {width:36px;height:36px;color:#86a1c4}
+.empty button {margin-top:14px}
+footer {display:flex;justify-content:space-between;gap:8px;color:#708299;margin:20px 0;font-size:12px}
 
+
+.floating-selection{position:fixed;z-index:20;left:50%;bottom:23px;transform:translateX(-50%);width:min(570px,calc(100vw - 36px));box-shadow:0 13px 45px #0c273947;background:#0d263e;color:white;border:1px solid #35516a;border-radius:14px;padding:13px 19px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.floating-selection>div{display:flex;align-items:center;gap:10px}
+.selected-round{display:inline-grid;place-items:center;background:#0b8cad;color:white;width:26px;height:26px;border-radius:50%;font-weight:800}
+.floating-selection strong{font-size:13px}
+.selection-sub{color:#92aabf;font-size:11px}
+.float-clear{border:none;background:transparent;color:#bdd2e2;font-size:12px}
+.floating-selection .primary-btn{background:#18a9aa;border-color:#18a9aa}
+.overlay{position:fixed;inset:0;background:#0a1e32a8;z-index:40;backdrop-filter:blur(2px)}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(770px,100vw);background:#fff;z-index:45;box-shadow:-20px 0 70px #0002;overflow:auto}
+.drawer-header{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid #e4ecf1;padding:23px 28px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.drawer-overline{font-size:10px;color:#5f99bf;letter-spacing:1.5px;font-weight:800}
+.drawer-header h2{font-size:23px;margin:7px 0 2px;letter-spacing:-.5px}
+.drawer-header p{color:#8498aa;margin:0;font-size:12px}
+.drawer-close,.modal-close{border:1px solid #e3eaf1;background:white;border-radius:9px;width:36px;height:36px;font-size:23px;color:#6e879a;display:grid;place-items:center;flex-shrink:0}
+.drawer-content{padding:22px 28px 34px}
+.drawer-alert{border-radius:10px;background:#fff8e9;border:1px solid #ffedc0;padding:12px 14px;color:#936624;font-size:12px}
+.drawer-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.fact-card{border:1px solid #e3ebf2;border-radius:10px;padding:13px 12px;min-width:0}
+.fact-card span{font-size:10px;color:#7f93a6;display:block;margin-bottom:8px}
+.fact-card b{font-size:15px;color:#1d3f5b;word-wrap:break-word}
+.drawer-actions{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 22px}
+.drawer-actions button{flex:1}
+.section-card{border:1px solid #e1e9ef;border-radius:11px;margin:12px 0;overflow:hidden}
+.section-card>summary{padding:14px 17px;background:#f6f9fc;display:flex;align-items:center;justify-content:space-between;list-style:none;font-weight:800;cursor:pointer}
+.section-card>summary::-webkit-details-marker{display:none}
+.section-card>summary:after{content:'⌄';color:#7a9bb2}
+.section-card[open]>summary:after{transform:rotate(180deg)}
+.section-card table{width:100%;border-collapse:collapse;table-layout:fixed}
+.section-card td{padding:10px 16px;border-top:1px solid #edf1f4;vertical-align:top;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.section-card td:first-child{color:#70869a;width:30%}
+.section-card td:last-child{color:#233e53;font-weight:550}
+.drawer-recommend{margin-top:27px}
+.drawer-recommend h3{font-size:17px;margin:0 0 5px}
+.recommend-sub{font-size:12px;color:#8498a7;margin:0 0 13px}
+.recommend-item{border:1px solid #dfebf1;border-radius:10px;padding:14px;margin:9px 0;display:flex;gap:14px;justify-content:space-between;align-items:center}
+.recommend-item strong{font-size:13px}
+.recommend-item p{font-size:11px;color:#7890a3;margin:5px 0}
+.recommend-actions{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.recommend-actions button{font-size:11px;background:#edf7fb;color:#18719b;border:0;border-radius:6px;padding:7px 10px;white-space:nowrap}
+.match-chip{display:inline-flex;color:#07857d;background:#e8f8f4;font-size:10px;padding:3px 8px;border-radius:30px;margin-bottom:5px}
+.modal-host{position:fixed;z-index:45;inset:0;display:grid;place-items:center;padding:20px;pointer-events:none}
+.modal{width:min(1050px,100%);max-height:calc(100vh - 40px);overflow:auto;pointer-events:auto;background:white;border-radius:15px;box-shadow:0 22px 80px #071a2d55}
+.modal.sm{width:min(620px,100%)}
+.modal-head{position:sticky;top:0;z-index:2;background:#fff;padding:20px 25px;border-bottom:1px solid #e5edf3;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.modal-head h2{font-size:21px;margin:0 0 5px}
+.modal-head p{font-size:12px;color:#879aae;margin:0}
+.modal-body{padding:22px 26px 27px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:9px}
+.modal-actions button{margin-left:auto}
+.compare-scroll{overflow:auto;border:1px solid #e1e8ed;border-radius:9px;max-height:65vh}
+.compare-table{border-collapse:separate;border-spacing:0;width:100%;min-width:610px;table-layout:fixed}
+.compare-table th,.compare-table td{padding:11px 13px;font-size:12px;border-bottom:1px solid #e9eff3;overflow-wrap:anywhere;vertical-align:top}
+.compare-table th{position:sticky;top:0;background:#f2f7fb;z-index:1;text-align:left;color:#31526e}
+.compare-table th:first-child,.compare-table td:first-child{width:170px;max-width:170px;color:#70879b}
+.compare-table td:not(:first-child){font-weight:580}
+.compare-table tr.is-diff td:not(:first-child){background:#f0f8ff}
+.compare-group td{background:#e6eff5!important;font-weight:800!important;color:#345a77!important}
+.compare-ctrl{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;margin-bottom:15px}
+.compare-ctrl label{display:flex;align-items:center;gap:7px;font-size:12px;color:#617d92}
+.compare-ctrl input{accent-color:#187aa6}
+.export-choice{display:flex;align-items:flex-start;gap:13px;padding:14px;border:1px solid #e0e9f0;border-radius:10px;cursor:pointer;margin-bottom:9px}
+.export-choice:has(input:checked){border-color:#409ac4;background:#eff8fc}
+.export-choice input{accent-color:#177ca9;margin-top:3px}
+.export-choice b{display:block;font-size:13px;margin-bottom:5px}
+.export-choice span{font-size:12px;color:#8196a8}
+.export-choices-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.export-choices-footer span{font-size:11px;color:#7e93a4}
+.toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,25px);background:#163a55;color:white;padding:12px 18px;border-radius:9px;box-shadow:0 10px 35px #041f3e52;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-size:12px;max-width:min(450px,calc(100vw - 30px));text-align:center}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+.help-content{font-size:13px;color:#4e6c83;line-height:1.9}
+.help-content h3{font-size:14px;color:#173b58;margin:18px 0 4px}
+.help-content code{background:#eaf3f7;padding:2px 5px;border-radius:4px;color:#156b91}
+.help-content p{margin:6px 0}
+.help-content .warn{background:#fff5e5;border-radius:8px;padding:12px;color:#865d18}
 /* V1.1 translation panel */
-.translation-panel{border:1px solid #dce9f2;background:#f5f9fd;border-radius:10px;padding:13px 15px;margin-top:15px}.translation-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px}.translation-head a{font-size:12px}.online-translation{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:11px}.online-translation input{accent-color:#177ca9}.translation-panel p{font-size:11px;color:#788b9e;margin:9px 0 0;line-height:1.6}
+.translation-panel{border:1px solid #dce9f2;background:#f5f9fd;border-radius:10px;padding:13px 15px;margin-top:15px}
+.translation-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.translation-head a{font-size:12px}
+.online-translation{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:11px}
+.online-translation input{accent-color:#177ca9}
+.translation-panel p{font-size:11px;color:#788b9e;margin:9px 0 0;line-height:1.6}
 
-.translate-record{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:40px}.translate-record:hover{text-decoration:none}
+
+.translate-record{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:40px}
+.translate-record:hover{text-decoration:none}
+
 
 #quoteBox,.related-box {border:1px solid #cde3e9;border-radius:12px;padding:16px;margin:15px 0;line-height:1.6;background:#f4fafb;overflow-wrap:anywhere;font-size:13px}
+
 .quote-top,.quote-row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
 .quote-top strong {font-size:19px;margin-right:6px}
+
 .quote-label,.quote-foot,.quote-meta,.quote-top span {color:#526d80;font-size:12px}
+
 .quote-foot {margin-top:9px}
+
 #quoteBox summary,.related-box summary {font-weight:700;color:#17558f;cursor:pointer}
+
 #quoteHistory {margin-top:12px;border-top:1px solid #d3e5ec;padding-top:10px}
+
 .quote-row {padding:10px 0;border-bottom:1px solid #d3e5ec}
+
 .quote-meta {white-space:pre-wrap}
+
 .quote-row button,.related-box button {color:#17558f;background:transparent;border:0;padding:5px 8px;font-weight:600;font-size:13px}
+
 .quote-row [data-remove] {color:#ae4242}
+
 .related-box {background:#fff;padding:12px 16px}
+
 .related-box button {display:block;text-align:left;padding:7px 0}
+
 .related-box button:hover,.quote-row button:hover {text-decoration:underline}
+
 #quoteForm {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+
 #quoteForm label {font-size:12px;font-weight:650;min-width:0}
+
 #quoteForm input,#quoteForm select,#quoteForm textarea {display:block;box-sizing:border-box;min-width:0;width:100%;border:1px solid #cad9e1;border-radius:7px;padding:9px;background:white;color:var(--ink);font:inherit;font-weight:400;font-size:14px;margin-top:4px}
+
 #quoteForm .full {grid-column:1/-1}
+
 #quoteForm .ghost-link {margin-left:12px}
+
 .backup-body {padding:20px 24px;color:#456176;font-size:14px;line-height:1.75}
+
 #backupStatus {font-weight:bold;color:#06716c}
+
 .archive-tag,.quoted-tag {display:block;width:fit-content;margin-top:4px;font-size:11px;font-weight:600}
+
 .archive-tag {color:#75552b;background:#faf3df;border-radius:4px;padding:1px 5px}
+
 .quoted-tag {color:#006e67}
-.filter-actions {display:flex;align-items:center;gap:16px}
-.filters-head {flex-wrap:wrap;gap:6px}
-@media (min-width:801px){.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:600px){.drawer-summary .fact-card{min-width:0;overflow-wrap:anywhere}.quote-top strong {font-size:16px}}
+
+
+/* Vehicle detail and freight workspaces */
+body:has(dialog[open]) {overflow:hidden}
+dialog {border:0;padding:0;max-height:94dvh;border-radius:15px;color:var(--ink);background:white;box-shadow:0 28px 95px #030f2552;overscroll-behavior:contain}
+dialog::backdrop,.overlay {background:#081b3694;backdrop-filter:blur(3px)}
+.clear-dialog {width:min(400px,92vw);padding:25px}
+.clear-dialog p {margin:14px 0 22px;color:var(--muted)}
+.clear-dialog div {display:flex;gap:10px;justify-content:flex-end}
+#confirmClear {background:#c63636;border-color:#c63636}
+.drawer {height:100dvh;overscroll-behavior:contain;width:min(785px,100vw)}
+.drawer-header {align-items:center}
+.drawer-header h2 {margin:0}
+.drawer-header h2 span {color:#526781;font-size:14px}
+.drawer-header p {color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.drawer-close,.modal-close {font-size:24px}
+.drawer-alert {color:#516880;border:0;padding:0;font-size:13px;background:transparent}
+.drawer-summary {margin:15px 0;gap:10px}
+.fact-card {padding:12px;background:#f6f8fc;border:0;border-radius:8px}
+.fact-card span {color:#5a7089;font-size:12px}
+.fact-card b {color:var(--ink);overflow-wrap:anywhere}
+.detail-freight {border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-size:12px;color:#536988;flex-wrap:wrap}
+.detail-freight>div {flex-wrap:wrap;justify-content:flex-start;gap:14px}
+.detail-freight b {display:block;color:var(--ink);font-size:14px;margin-top:3px}
+.detail-freight>div>.ico {color:var(--blue);width:24px;height:24px}
+.detail-freight button {color:var(--blue);border-color:#cbdefb;background:#f8fbff}
+#quoteBox {background:#f2f7ff;border:1px solid #d6e5fe}
+.related-box {border-color:var(--line)}
+.drawer-actions {margin-bottom:20px}
+.drawer-actions .translate-record {min-height:36px}
+.show-missing {display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);cursor:pointer}
+.section-card td {font-size:13px}
+#modalContent {width:100%;max-width:1050px;min-width:0;display:grid;place-items:center;pointer-events:none}
+.modal {max-width:100%;min-width:0;max-height:calc(100dvh - 40px);overscroll-behavior:contain}
+.modal-head p,.export-choice span,.export-choices-footer span {color:var(--muted)}
+.export-choices-footer span {font-size:12px}
+.floating-selection .primary-btn,.selected-round {background:var(--blue);border-color:var(--blue)}
+.toast {max-width:94vw;width:max-content}
+#freightDialog {width:min(1060px,96vw);max-width:96vw}
+.freight-header,.freight-footer {position:sticky;z-index:3;background:white;padding:16px 26px}
+.freight-header {border-bottom:1px solid var(--line);top:0}
+.freight-header h2 {font-size:20px}
+.freight-header .ico {width:22px;height:22px}
+.freight-footer {border-top:1px solid var(--line);bottom:0;padding-block:13px;color:var(--teal);font-size:13px}
+.freight-content {display:grid;grid-template-columns:43% 57%}
+.cargo-section,.box-section {min-width:0;padding:20px 25px 24px}
+.box-section {background:#f6f8fc;border-left:1px solid var(--line)}
+.block-title h3 {font-size:16px}
+.cargo-picker {position:relative;margin-top:12px}
+.lookup-input {display:flex;align-items:center;gap:8px}
+.lookup-input>.ico {width:17px;height:17px}
+#cargoMatches {position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:2;max-height:255px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid #cbdcf1;border-radius:9px;box-shadow:0 12px 40px #122a5026}
+#cargoMatches button {width:100%;display:block;text-align:left;padding:11px 13px;line-height:1.6;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#cargoMatches button:hover {background:var(--soft)}
+#cargoMatches span,#cargoMatches p {display:block;color:var(--muted);font-size:12px}
+#cargoMatches p {padding:12px}
+#cargoMatches b {font-size:13px}
+#cargoModel {font-weight:600;color:#174992;font-size:13px;overflow-wrap:anywhere;background:#edf5ff;padding:8px 12px;border-radius:6px;margin-top:10px}
+.number-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.number-grid.three {grid-template-columns:repeat(3,minmax(0,1fr))}
+.number-grid label {display:block;min-width:0}
+.number-grid input,.number-grid select {margin-top:5px}
+.number-grid input:user-invalid,.clearance-row input:user-invalid {border-color:#d64d40}
+.calc-hint,.source-link {color:var(--muted);font-size:12px;margin-top:10px;line-height:1.6}
+.rate-heading {border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.rate-row {margin-top:12px}
+.freight-summary {display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#eff5ff;border-radius:10px;margin-top:16px;padding:16px}
+.freight-summary div {font-size:12px;color:#4b668e;min-width:0;overflow-wrap:anywhere}
+.freight-summary strong {display:block;font-size:17px;font-weight:660;color:#0f315f;margin-top:3px}
+.freight-summary div:last-child strong {color:var(--blue)}
+.clearance-row {margin:10px 0 14px;justify-content:flex-start;color:#4a637e;font-size:13px;gap:8px}
+.clearance-row input {width:73px;height:31px;font-size:13px;padding:4px 8px}
+#customBox {border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:16px}
+#fitResults {display:grid;gap:10px}
+.fit-card {border:1px solid #dde6f2;border-radius:10px;background:#fff;padding:13px 16px}
+.fit-title {font-size:13px;color:#526881}
+.fit-title b {font-size:16px;color:var(--ink)}
+.fit-title .ico {color:#637c9a}
+.fit-status {padding:3px 9px;white-space:nowrap;border-radius:5px;color:#76511a;background:#fff5de;font-size:12px;font-weight:600}
+.pass .fit-status {color:#027054;background:#e2f7ef}
+.fail .fit-status {color:#b83c32;background:#feeeec}
+.fit-note {margin-top:6px;font-size:13px;font-weight:550}
+.fail .fit-note {color:#b54238}
+.fit-spec {margin-top:5px;font-size:12px;line-height:1.55;color:#627792}
+.source-link {display:inline-block;margin-top:6px;color:var(--blue)}
+@media(max-width:1160px) {
+  .frame {width:95%}
+  .result-table th,.result-table td {padding-inline:7px}
+  .result-table th {font-size:12px}
+  .row-actions {gap:4px}
+  .header-inner {gap:28px}
+  .main-nav {gap:20px}
+  .main-nav button {font-size:14px;gap:5px}
+  .utilities {gap:12px}
+  .utilities button+button:before {margin-right:6px}
+  .result-table td,.code-main {font-size:13px}
+  .filter-grid {gap:12px 15px}
+  .result-table th:nth-child(2) {width:16%}
+  .result-table .col-ops {width:13%}
+}
+@media(max-width:980px) {
+  .utilities button span,.utilities button+button:before {display:none}
+  .utilities button {width:30px}
+  .utilities {gap:3px}
+  .header-inner {gap:22px}
+  .main-nav {gap:17px}
+  .main-nav .ico {width:17px;height:17px}
+  .hero:before {background-size:auto 100%;width:545px}
+  .search-field {width:51%}
+  .filter-block {padding:16px 21px 20px}
+  .table-wrap {overflow:auto}
+  .result-table {min-width:880px}
+  .results-toolbar {padding:14px 18px}
+  .cargo-section,.box-section {padding:18px}
+  .freight-content {grid-template-columns:45% 55%}
+  .number-grid {gap:10px}
+  .number-grid input {padding-inline:8px}
+  .freight-summary {padding:13px;gap:10px}
+  .freight-summary strong {font-size:15px}
+}
+@media(max-width:800px) {
+  .site-header {position:relative}
+  .header-inner {height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:10px}
+  .brand {font-size:20px;gap:6px}
+  .brand svg {width:33px}
+  .main-nav {grid-area:2 / 1 / 3 / -1;justify-content:space-between;gap:3px;height:48px}
+  .main-nav button {font-size:14px}
+  .main-nav .ico {width:16px;height:16px}
+  .utilities button {width:auto;gap:4px}
+  .utilities {gap:15px}
+  .utilities button:first-child span {display:inline}
+  .hero {height:174px;padding:19px}
+  .hero:before {width:410px;background-size:auto 90%;background-position:right bottom;mask-image:linear-gradient(90deg,transparent,black 38%)}
+  .hero:after {background:linear-gradient(0deg,#07234e77,transparent 68%)}
+  .hero.personal {display:flex;align-items:stretch;gap:6px;padding-block:16px}
+  .personal .search-field {margin-top:6px;height:43px}
+  .metrics {margin:6px 0 16px}
+  .search-field {width:56%;height:43px;padding-left:11px}
+  .search-field .primary-btn {padding:0 15px;min-height:32px}
+  .filter-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar-actions {gap:7px}
+  .toolbar-actions select {font-size:12px;max-width:138px}
+  .toolbar-actions button {padding-inline:10px}
+  .table-wrap,.selection-sub {display:none}
+  .mobile-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 12px}
+  .mobile-results:empty {padding:0}
+  .mobile-card {border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+  .mobile-card-head {align-items:flex-start}
+  .mobile-card .code-main {margin-top:9px;color:#455d7d}
+  .mobile-card-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0;margin:10px 0;border-block:1px solid #e9eff6;color:var(--muted);font-size:12px}
+  .mobile-card-grid b {display:block;font-size:13px;overflow-wrap:anywhere;color:var(--ink)}
+  .mobile-card-bottom {font-size:12px;color:#5d718c}
+  .mobile-card-bottom label {display:flex;align-items:center;gap:7px}
+  .mobile-card-bottom>div {display:flex;gap:6px;align-items:center}
+  .mobile-card-bottom .measure-btn {min-height:30px}
+  .results-section {scroll-margin-top:10px}
+  .pagination {padding:12px}
+  .freight-content {display:block}
+  .box-section {border:0;border-top:1px solid var(--line)}
+  #freightDialog {width:min(560px,97vw);max-height:96dvh}
+  .freight-header,.freight-footer {padding:10px 18px}
+}
+@media(max-width:630px) {
+  .frame {width:calc(100% - 26px)}
+  .page {padding:13px 0 25px}
+  .main-nav button {font-size:13px;gap:4px}
+  .nav-count {padding:0 4px;font-size:10px}
+  .headline {align-items:flex-start;flex-direction:column;gap:5px}
+  h1 {font-size:22px}
+  #versionInfo {padding:0;background:transparent;border:0;font-size:12px}
+  .metrics {gap:7px;font-size:11px;margin:6px 0 12px}
+  .metrics b {font-size:12px}
+  .metrics span+span {padding-left:7px}
+  .metrics span+span:before {top:4px;height:9px}
+  .hero {padding:16px;height:auto}
+  .hero:before {width:64%;background-position:right top;background-size:auto 62%;mask-image:linear-gradient(90deg,transparent,black 55%),linear-gradient(180deg,black 44%,transparent 62%);mask-composite:intersect}
+  .search-field {width:100%;gap:6px;height:42px;border-radius:7px}
+  .search-field input {font-size:13px}
+  .search-field .primary-btn {padding:0 13px;font-size:13px}
+  .filter-block {padding:14px 15px 16px}
+  .filter-grid {gap:10px 12px}
+  .filter>span {font-size:12px}
+  .filter select {font-size:13px;padding-left:9px;padding-right:24px;background-position:right 7px center}
+  .filter-actions {gap:10px}
+  .filter-actions button {font-size:12px;gap:3px}
+  #advancedToggle {padding-left:10px}
+  .results-section {margin-top:13px}
+  #collectionNote {font-size:12px}
+  .results-toolbar {align-items:stretch;flex-direction:column;padding:14px}
+  .toolbar-actions select {width:0;flex:1;max-width:none;padding-left:0}
+  .toolbar-actions button {font-size:12px;padding:6px 9px;gap:4px}
+  .mobile-results {grid-template-columns:1fr}
+  .pagination {flex-direction:column}
+  footer {flex-direction:column;font-size:11px}
+  .drawer-header {padding:15px}
+  .drawer-content {padding:16px}
+  .drawer-header h2 {font-size:19px}
+  .drawer-header p {font-size:11px}
+  .detail-head-actions {gap:3px}
+  .save-btn.with-text {font-size:0;gap:0;border:0;padding:6px}
+  .drawer-summary {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drawer-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drawer-actions button {font-size:12px}
+  .detail-freight {padding:12px}
+  .detail-freight>div {gap:8px}
+  .detail-freight .ico {display:none}
+  .detail-freight button {width:100%}
+  .section-card td:first-child {width:36%}
+  .recommend-item {align-items:stretch}
+  .recommend-actions {justify-content:center}
+  .modal-host {padding:7px}
+  .modal {max-height:calc(100dvh - 14px);border-radius:12px}
+  .modal-head {padding:15px}
+  .modal-body {padding:15px}
+  .export-choices-footer {align-items:stretch;flex-direction:column}
+  .export-choices-footer .primary-btn {width:100%}
+  .floating-selection {padding:11px;bottom:12px;width:96vw}
+  .floating-selection strong {font-size:11px}
+  .floating-selection .primary-btn {padding:7px 10px;font-size:12px}
+  .freight-header h2 {font-size:18px}
+  .number-grid {gap:10px}
+  .number-grid label,.number-grid small {font-size:12px}
+  .fit-card {padding:12px}
+  .fit-title {font-size:12px}
+  .fit-title>div {gap:6px}
+  .fit-spec {font-size:11px}
+  .fit-note {font-size:12px}
+}
+@media(max-width:390px) {
+  .nav-count {display:none}
+  .main-nav button {gap:3px;font-size:12px}
+  .main-nav .ico {width:14px;height:14px}
+  .toolbar-actions button .ico,.filter-actions #resetFilters .ico {display:none}
+  .hero:before {width:60%;background-size:auto 55%}
+  .filter-actions {gap:6px}
+  .mobile-card-bottom>div>.measure-btn .ico {display:none}
+  .fit-title .ico {display:none}
+}
+
+
 </style>
 </head>
 <body>
-<div class="shell">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M2 5h12v12H8m-5 0H2V5m12 4h4l4 5v3h-2m-6 0h2"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.06 6.28L22 9.25l-5 4.92L18.2 21 12 17.75 5.8 21 7 14.17 2 9.25l6.94-.97Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.6 7.3M3 4.8v5.4h5.4M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24"><path d="M5 17 2 11l10-3 10 3-3 6M5 10V5h14v5M9 5V2h6v3M12 8v8M2 20q2 1.5 5 0t5 0 5 0 5 0"/></symbol>
+  <symbol id="i-backup" viewBox="0 0 24 24"><path d="M6 17a5 5 0 0 1-.8-9.95A7 7 0 0 1 18.7 8a4.5 4.5 0 0 1-.3 9M12 21V11m-4 4 4-4 4 4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.2Q12 12 12 13.8M12 17h.01"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+</svg>
 <header class="site-header">
-  <div class="header-inner">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M3 19.5 10 10h12l7 9.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 22.5H29" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M7 24.5h0m18 0h0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
-      <div><strong>AUTOKING</strong><span>VEHICLE BULLETIN DATABASE</span></div>
+  <div class="header-inner frame">
+    <a class="brand" href="./" aria-label="AUTOKING 车辆公告首页">
+      <svg viewBox="0 0 44 34" width="39" height="31" aria-hidden="true">
+        <path fill="#185ceb" d="M0 31 19 3h10L10.5 31z"/>
+        <path fill="#0f327b" d="m21 22 9-14 13 23H32l-4-8-5 8H15z"/>
+      </svg>
+      AUTOKING
+    </a>
+    <nav class="main-nav" aria-label="工作区">
+      <button data-view="all" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg>车辆查询</button>
+      <button data-view="saved"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg>我的收藏<span id="savedCount" class="nav-count" hidden></span></button>
+      <button data-view="history"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>最近浏览</button>
+      <button id="freightBtn"><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg>海运测算</button>
+    </nav>
+    <div class="utilities">
+      <button id="backupBtn" title="询价备份与恢复" aria-label="询价备份与恢复"><svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg><span>询价备份</span></button>
+      <button id="helpBtn" title="使用指南" aria-label="使用指南"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span>使用指南</span></button>
     </div>
-    <div class="header-actions"><span class="header-pill"><span class="online-dot"></span> 资料查询系统 V2.1</span><button class="head-help" id="helpBtn" type="button">使用指南 <span aria-hidden="true">↗</span></button></div>
   </div>
 </header>
-<main class="page">
-  <section class="intro">
-    <div class="intro-top"><span class="eyebrow"><span class="tiny-diamond"></span> VEHICLE INTELLIGENCE</span><span class="version" id="versionInfo">庆铃 413 批</span></div>
-    <div class="intro-row"><div><h1>车辆公告，快速查找<span class="accent">.</span></h1><p>从车型到技术配置，一站式检索、分析与导出。为车辆选型与国际贸易报价提供清晰的技术参考。</p></div><div class="intro-graphic" aria-hidden="true"><svg viewBox="0 0 220 115" fill="none"><path d="m13 81 29-37h104l41 37" stroke="#8fbdda" stroke-width="3"/><path d="M6 82h192" stroke="#8fbdda" stroke-width="3"/><path d="M36 89h0m143 0h0" stroke="#8fbdda" stroke-width="15" stroke-linecap="round"/><path d="M63 50h59M63 59h83" stroke="#bddeef" stroke-width="4" stroke-linecap="round"/><path d="M35 34h46m-40-9h28" stroke="#d3e8f5" stroke-width="4" stroke-linecap="round"/></svg></div></div>
-    <div class="metrics"><div class="metric"><b id="metricRecords">—</b><span>公告总记录</span></div><div class="metric"><b id="metricSeries">—</b><span>车型系列</span></div><div class="metric"><b id="metricModels">—</b><span>车辆型号</span></div><div class="metric highlight"><div><b id="metricFound">—</b><small>条</small></div><span>当前符合条件</span></div></div>
-  </section>
-  <section class="search-panel" aria-label="车辆搜索与筛选">
-    <label for="globalSearch" class="main-search-label">搜索车辆公告</label>
-    <div class="search-field"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input id="globalSearch" type="search" placeholder="输入 KV100、QL1120AJMA、4HK1、4425 ..." autocomplete="off" spellcheck="false" aria-label="搜索车型、公告型号、发动机、配置及其他参数"><span class="search-hint">多个关键词以空格分隔</span><button class="clear-search" id="clearSearch" type="button" title="清空搜索" aria-label="清空搜索">×</button></div>
-    <div class="filters-head">
-      <span><strong>快速筛选</strong><small>筛选项随结果联动</small></span>
-      <div class="filter-actions">
-        <button id="backupBtn" type="button" class="ghost-link">询价备份与恢复</button>
-        <button type="button" class="ghost-link" id="resetFilters">↺ 重置全部</button>
+<main class="page frame">
+  <section class="search-panel panel" aria-label="车辆搜索与筛选">
+    <div class="hero" id="hero">
+      <div class="headline">
+        <h1 id="pageTitle">车辆公告查询</h1>
+        <span id="versionInfo">庆铃 ISUZU · 413 批</span>
       </div>
+      <div class="metrics" id="metrics">
+        <span><b id="metricRecords">—</b> 条公告</span>
+        <span><b id="metricSeries">—</b> 个车系</span>
+        <span><b id="metricModels">—</b> 个型号</span>
+      </div>
+      <p id="collectionNote" hidden></p>
+      <form id="searchForm" class="search-field" role="search">
+        <svg class="ico" aria-hidden="true"><use href="#i-find"/></svg>
+        <input id="globalSearch" type="search" placeholder="搜索车系、公告型号、结构区分号或发动机…" autocomplete="off" spellcheck="false" aria-label="搜索车型、公告型号、发动机、配置及其他参数">
+        <button class="icon-btn" id="clearSearch" type="button" title="清空搜索" aria-label="清空搜索" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button class="primary-btn" type="submit">查询</button>
+      </form>
     </div>
+    <div class="filter-block">
+      <div class="filters-head">
+        <h2><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg>快速筛选</h2>
+        <div class="filter-actions">
+          <button class="ghost-link" id="resetFilters"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>重置筛选</button>
+          <button id="advancedToggle" aria-expanded="false" aria-controls="advancedDetails">高级筛选<span id="moreCount"></span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+        </div>
+      </div>
     <div class="filter-grid quick-grid">
       <label class="filter"><span>车型系列</span><select data-filter="series" id="filterSeries"><option value="">所有车型</option></select></label>
       <label class="filter"><span>发动机 / 电机型号</span><select data-filter="engine"><option value="">全部发动机 / 电机</option></select></label>
@@ -81,8 +631,7 @@
       <label class="filter"><span>总质量 GVW</span><select data-filter="gvw" id="filterGVW"><option value="">不限总质量</option></select></label>
       <label class="filter"><span>驱动形式</span><select data-filter="drive" id="filterDrive"><option value="">全部驱动</option></select></label>
     </div>
-    <details class="advanced" id="advancedDetails"><summary>高级筛选 <span>公告型号 · 询价记录 · 变速箱 · 板簧等</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
-      <div class="filter-grid advanced-grid">
+      <div class="filter-grid advanced-grid" id="advancedDetails" hidden>
         <label class="filter"><span>动力类型</span><select data-filter="power"><option value="">全部动力</option></select></label>
         <label class="filter"><span>排放标准</span><select data-filter="emission"><option value="">全部标准</option></select></label>
         <label class="filter"><span>车辆公告型号</span><select data-filter="model"><option value="">所有型号</option></select></label>
@@ -93,19 +642,112 @@
         <label class="filter"><span>牌照类型</span><select data-filter="plate"><option value="">全部牌照</option></select></label>
         <label class="filter"><span>公告批次</span><select data-filter="batch"><option value="">所有批次</option></select></label>
       </div>
-    </details>
+
+    </div>
   </section>
-  <section class="results-section" aria-label="车辆查询结果">
-    <div class="results-toolbar"><div><div class="section-overline">SEARCH RESULTS</div><h2>查询结果 <span id="resultCount" class="count-tag">0</span></h2><p class="muted small" id="resultsSummary">正在加载...</p></div><div class="toolbar-actions"><button id="shareBtn" class="secondary-btn" type="button">分享当前查询</button><button id="exportBtn" class="primary-btn" type="button">↓ 导出 Excel</button></div></div>
-    <div class="table-controls"><div class="sort-controls"><label for="sortBy">排序方式</label><select id="sortBy"><option value="recent">按公告记录序号</option><option value="series">按车型系列</option><option value="gvw">按总质量（从小到大）</option><option value="wheelbase">按轴距（从小到大）</option></select></div><div class="sort-controls"><label for="pageSize">每页</label><select id="pageSize"><option value="20">20 条</option><option value="50">50 条</option><option value="100">100 条</option></select></div></div>
-    <div class="table-wrap"><table class="result-table"><thead><tr><th><span class="sr-only">选择</span></th><th>车型 / 车辆类型</th><th>公告型号 / 结构区分号</th><th>发动机 / 电机型号</th><th>轴距</th><th>总质量</th><th>操作</th></tr></thead><tbody id="resultsBody"><tr><td colspan="7" class="loading-message">正在准备车辆数据...</td></tr></tbody></table></div>
+  <section class="panel results-section" id="resultsSection" aria-label="车辆查询结果">
+    <div class="results-toolbar">
+      <h2><span id="resultLabel">查询结果</span><span id="resultCount" aria-live="polite">0</span></h2>
+      <div class="toolbar-actions">
+        <select id="sortBy" aria-label="排序方式">
+          <option value="recent">按公告序号</option>
+          <option value="series">按车型系列</option>
+          <option value="gvw">总质量从小到大</option>
+          <option value="wheelbase">轴距从小到大</option>
+        </select>
+        <button id="clearHistory" class="secondary-btn" hidden><svg class="ico" aria-hidden="true"><use href="#i-delete"/></svg>清空浏览记录</button>
+        <button id="shareBtn" class="secondary-btn" title="分享当前查询"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg>分享查询</button>
+        <button id="exportBtn" class="primary-btn"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出 Excel</button>
+      </div>
+    </div>
+    <div id="resultsSummary" class="loading-message" role="status">正在读取公告…</div>
+    <div class="table-wrap">
+      <table class="result-table">
+        <thead><tr>
+          <th class="col-check" title="勾选 2 至 3 款进行对比">对比</th>
+          <th>车系 / 车辆类型</th><th>公告型号 / 结构区分号</th><th>发动机 / 驾驶室</th>
+          <th>轴距 <small>mm</small></th><th>总质量 <small>kg</small></th>
+          <th>单车体积 <small>m³</small></th><th class="col-ops">操作</th>
+        </tr></thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
     <div class="mobile-results" id="mobileResults"></div>
-    <div class="pagination"><span id="pageInfo">—</span><div class="pagination-buttons"><button id="prevPage" type="button" aria-label="上一页">← 上一页</button><button id="nextPage" type="button" aria-label="下一页">下一页 →</button></div></div>
+    <div id="emptyList" class="empty" hidden></div>
+    <div class="pagination" id="pagination">
+      <span id="pageInfo"></span>
+      <div class="pagination-buttons">
+        <select id="pageSize" aria-label="每页条数">
+          <option value="20">20 条 / 页</option><option value="50">50 条 / 页</option><option value="100">100 条 / 页</option>
+        </select>
+        <button id="prevPage" aria-label="上一页">上一页</button>
+        <button id="nextPage" aria-label="下一页">下一页</button>
+      </div>
+    </div>
   </section>
-  <div class="legal-note"><span>ⓘ</span><div><strong>使用提示</strong>：依据庆铃 413 批管理表及历史资料整理。各车公告批次以详情为准，实际供应及公告有效性请向工厂核实。</div></div>
+  <footer><span>庆铃 413 批管理表及历史资料 · 公告有效性与实际配置请向工厂核实</span><span>AUTOKING &nbsp; V3.0</span></footer>
 </main>
-<footer class="footer"><span>© AUTOKING · VEHICLE DATA CENTER</span><span>Built for faster technical decisions.</span></footer>
-</div>
+<dialog id="clearDialog" class="clear-dialog" aria-labelledby="clearTitle">
+  <h2 id="clearTitle">清空最近浏览？</h2>
+  <p>清除本浏览器中的全部车辆浏览记录。</p>
+  <div><button class="secondary-btn" id="keepHistory">取消</button><button class="primary-btn" id="confirmClear">确认清空</button></div>
+</dialog>
+
+<dialog id="freightDialog" aria-labelledby="freightTitle">
+  <div class="freight-header">
+    <h2 id="freightTitle"><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg>海运测算</h2>
+    <button id="closeFreight" class="icon-btn" aria-label="关闭海运测算"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="freight-content">
+    <section class="cargo-section">
+      <div class="block-title"><h3>出运车辆</h3><button class="ghost-link" id="manualCargo"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>手动填写</button></div>
+      <div class="cargo-picker">
+        <label for="cargoLookup" class="sr-only">查询并带入车型</label>
+        <div class="lookup-input">
+          <svg class="ico" aria-hidden="true"><use href="#i-find"/></svg><input id="cargoLookup" type="search" autocomplete="off" placeholder="搜索车系、公告型号或区分号">
+        </div>
+        <div id="cargoMatches" hidden></div>
+      </div>
+      <div id="cargoModel" hidden></div>
+      <div class="number-grid three">
+        <label>车长 <small>mm</small><input id="cargoLength" type="number" inputmode="numeric" placeholder="长" min="1" max="99999" required></label>
+        <label>车宽 <small>mm</small><input id="cargoWidth" type="number" inputmode="numeric" placeholder="宽" min="1" max="99999" required></label>
+        <label>车高 <small>mm</small><input id="cargoHeight" type="number" inputmode="numeric" placeholder="高" min="1" max="99999" required></label>
+      </div>
+      <div class="number-grid">
+        <label>单车出运重量 <small>kg</small><input id="cargoWeight" type="number" placeholder="选填" min="0.01" max="999999" step="0.01" inputmode="decimal"></label>
+        <label>车辆数量 <small>台</small><input id="cargoCount" type="number" value="1" min="1" max="9999" inputmode="numeric" required></label>
+      </div>
+      <p class="calc-hint" id="cargoHint"></p>
+      <div class="block-title rate-heading"><h3>散杂船运费</h3></div>
+      <div class="number-grid rate-row">
+        <label>每立方米运价<input type="number" min="0.01" max="999999" step="0.01" placeholder="输入运价" inputmode="decimal" id="freightRate"></label>
+        <label>计价单位<select id="freightCurrency"><option value="USD">USD / m³</option><option value="CNY">CNY / m³</option><option value="EUR">EUR / m³</option></select></label>
+      </div>
+      <div class="freight-summary" id="freightSummary" aria-live="polite"></div>
+      <p class="calc-hint">按出运外廓长 × 宽 × 高计费，按完整精度计算。港杂费等附加费用另计。</p>
+    </section>
+    <section class="box-section">
+      <div class="block-title"><h3>集装箱适配</h3><button id="customToggle" class="ghost-link" aria-expanded="false" aria-controls="customBox">＋ 自定义箱型</button></div>
+      <div class="number-grid three" id="customBox" hidden>
+        <label>内长 mm<input id="customLength" type="number" min="1" max="99999" inputmode="numeric" required></label>
+        <label>内宽 mm<input id="customWidth" type="number" min="1" max="99999" inputmode="numeric" required></label>
+        <label>内高 mm<input id="customHeight" type="number" min="1" max="99999" inputmode="numeric" required></label>
+        <label>门宽 mm<input id="customDoorW" type="number" min="1" max="99999" inputmode="numeric" required></label>
+        <label>门高 mm<input id="customDoorH" type="number" min="1" max="99999" inputmode="numeric" required></label>
+        <label>载重 kg<input id="customPayload" type="number" min="1" max="999999" inputmode="numeric" placeholder="选填"></label>
+      </div>
+      <div class="clearance-row">
+        <label for="fitMargin">每个方向预留总量</label>
+        <input id="fitMargin" type="number" value="0" min="0" max="9999" inputmode="numeric" required> mm
+      </div>
+      <div id="fitResults"></div>
+      <p class="calc-hint">按单台整车水平直入核对箱内尺寸、箱门及载重。预留量从可用长、宽、高各扣一次。实际装柜还需核实坡道、绑扎及实箱规格。</p>
+      <a href="https://us-meo.one-line.com/dry-containers" class="source-link" target="_blank" rel="noopener noreferrer">ONE 干货箱参考规格 ↗</a>
+    </section>
+  </div>
+  <div class="freight-footer"><span id="copyNote" role="status"></span><button type="button" class="primary-btn" id="copyFreight"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>复制测算结果</button></div>
+</dialog>
 <div class="floating-selection" id="selectionBar" hidden><div><span class="selected-round" id="selectionCount">0</span><strong>条公告已选</strong><span class="selection-sub">最多3条，支持一键对比</span></div><div class="float-actions"><button type="button" id="clearSelection" class="float-clear">清空</button><button type="button" id="compareBtn" class="primary-btn">⇄ 开始对比</button></div></div>
 <div id="overlay" class="overlay" hidden></div>
 <aside id="detailDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="车辆公告完整详情" hidden><div id="drawerContent"></div></aside>
@@ -344,7 +986,7 @@ root.AKXlsx={build,worksheet};if(typeof module!=='undefined'&&module.exports)mod
 'use strict';
 const DB=window.AUTOKING_DB,L=window.AKLogic,X=window.AKXlsx;
 const $=id=>document.getElementById(id),escape=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-if(!DB||!L||!X){document.body.innerHTML='<div style="margin:8% auto;max-width:520px;font:16px sans-serif;line-height:1.8;padding:25px">数据文件加载失败，请确认 index.html、data.js、logic.js、xlsx.js 和 app.js 位于同一文件夹中，然后重新打开。</div>';return;}
+if(!DB||!L||!X){document.body.innerHTML='<div style="margin:8% auto;max-width:520px;font:16px sans-serif;line-height:1.8;padding:25px">数据加载失败，请刷新页面重试。</div>';return;}
 const records=DB.rows.map((row,i)=>{const r={__index:i};for(let j=0;j<DB.fields.length;j++)r[DB.fields[j].key]=row[j]||'';r.__search=L.norm(row.join(' '));return r;});
 const byIndex=new Map(records.map(r=>[r.__index,r]));
 const allKeys=L.keys;
@@ -582,14 +1224,380 @@ $('drawerContent').addEventListener('click',quoteClick);
 $('backupBtn').addEventListener('click',backupDialog);
 loadQuotes();
 
+const personalKeys={
+  saved:'autoking.vehicle-database.favorites.v1',
+  history:'autoking.vehicle-database.history.v1'
+};
+const viewNames={all:'车辆公告查询',saved:'我的收藏',history:'最近浏览'};
+const panels={};
+const historyLimit=100;
+let currentView='all';
+const lists={saved:new Map(),history:new Map()};
+const volatileLists=new Set();
+const icon=name=>`<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+function readPersonal(view) {
+  const raw=localStorage.getItem(personalKeys[view]);
+  if (raw===null) return new Map();
+  const list=JSON.parse(raw);
+  if (!Array.isArray(list) || list.some(item=>!Array.isArray(item) || typeof item[0]!=='string'
+      || !Number.isSafeInteger(item[1]) || item[1]<=0)) throw new Error('无效的车辆清单');
+  return new Map(list);
+}
+function loadPersonal(view) {
+  if (volatileLists.has(view)) return;
+  try {
+    lists[view]=readPersonal(view);
+  } catch {
+    volatileLists.add(view);
+  }
+}
+function listRows(view) {
+  if (view==='all') return records;
+  return Array.from(lists[view].keys(),id=>configs.get(id)).filter(Boolean).reverse();
+}
+function refreshFavorite(r) {
+  for (const button of document.querySelectorAll('button[data-save="'+r.__index+'"]')) {
+    button.outerHTML=saveButton(r,button.classList.contains('with-text'));
+  }
+}
+function refreshPersonal(view,r) {
+  const total=listRows('saved').length;
+  $('savedCount').textContent=total;
+  $('savedCount').hidden=!total;
+  if (view===currentView) renderAll(true);
+  else if (view==='saved') {
+    if (r) refreshFavorite(r);
+    else renderAll();
+  }
+  if (view==='saved' && detailRecord) refreshFavorite(detailRecord);
+}
+async function changePersonal(view,action,r) {
+  function commit() {
+    loadPersonal(view);
+    const list=lists[view];
+    if (action==='clear') list.clear();
+    else {
+      list.delete(r.configId);
+      if (action==='keep') list.set(r.configId,Date.now());
+    }
+    if (view==='history' && list.size>historyLimit) list.delete(list.keys().next().value);
+    if (!volatileLists.has(view)) {
+      try {
+        localStorage.setItem(personalKeys[view],JSON.stringify([...list]));
+      } catch {
+        volatileLists.add(view);
+      }
+    }
+    refreshPersonal(view,r);
+    if (volatileLists.has(view)) toast('浏览器存储不可用，本次更改仅在当前页面有效');
+    else if (view==='saved') toast(action==='keep'?'已加入我的收藏':'已取消收藏');
+    else if (action==='clear') toast('已清空浏览记录');
+  }
+  if (navigator.locks) await navigator.locks.request(personalKeys[view],commit);
+  else commit();
+}
+function saveButton(r,withText=false) {
+  const saved=lists.saved.has(r.configId);
+  const label=saved?'取消收藏':'收藏车型';
+  return `<button type="button" class="save-btn ${withText?'with-text secondary-btn':'icon-btn'}"
+    data-save="${r.__index}" aria-pressed="${saved}" title="${label}" aria-label="${label} ${escape(r.K)}">
+    ${icon('star')}${withText?(saved?'已收藏':'收藏车型'):''}</button>`;
+}
+function vehicleAction(e) {
+  const star=e.target.closest('[data-save]');
+  if (star) {
+    const r=byIndex.get(Number(star.dataset.save));
+    changePersonal('saved',lists.saved.has(r.configId)?'remove':'keep',r);
+    return;
+  }
+  const remove=e.target.closest('[data-forget]');
+  if (remove) {
+    changePersonal('history','remove',byIndex.get(Number(remove.dataset.forget)));
+    return;
+  }
+  const calc=e.target.closest('[data-freight]');
+  if (calc) {
+    openFreight(byIndex.get(Number(calc.dataset.freight)));
+    return;
+  }
+  const check=e.target.closest('[data-select]');
+  if (check) {
+    toggleSelection(Number(check.dataset.select),check.checked);
+    return;
+  }
+  if (e.target.closest('label') || window.getSelection()?.toString()) return;
+  const row=e.target.closest('[data-row]');
+  if (row) viewDetail(Number(row.dataset.row));
+}
+function setView(name) {
+  currentView=name;
+  const personal=name!=='all';
+  for (const tab of document.querySelectorAll('button[data-view]')) {
+    if (tab.dataset.view===name) tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  }
+  $('pageTitle').textContent=viewNames[name];
+  $('hero').classList.toggle('personal',personal);
+  $('metrics').hidden=personal;
+  $('versionInfo').hidden=personal;
+  $('collectionNote').hidden=!personal;
+  $('collectionNote').textContent=name==='saved'?'本浏览器收藏的车型配置，按收藏时间排列。':'本浏览器最近打开的 100 个配置，重复浏览自动置顶。';
+  $('shareBtn').hidden=personal;
+  $('clearHistory').hidden=name!=='history';
+  $('resultLabel').textContent=personal?'车型列表':'查询结果';
+  $('sortBy').options[0].textContent={all:'按公告序号',saved:'最近收藏优先',history:'最近浏览优先'}[name];
+}
+function switchView(name) {
+  if (name===currentView) return;
+  panels[currentView]={...qState,advanced:!$('advancedDetails').hidden};
+  const next=panels[name]||{filters:{},query:'',sort:'recent',page:1};
+  setView(name);
+  Object.assign(qState,{filters:next.filters,query:next.query,sort:next.sort,page:next.page});
+  $('globalSearch').value=qState.query;
+  $('sortBy').value=qState.sort;
+  toggleAdvanced(Boolean(next.advanced));
+  renderAll(true);
+  saveHash();
+  window.scrollTo(0,0);
+}
+function toggleAdvanced(expanded) {
+  $('advancedDetails').hidden=!expanded;
+  $('advancedToggle').setAttribute('aria-expanded',String(expanded));
+}
+function setupPersonal() {
+  loadPersonal('saved');
+  loadPersonal('history');
+  const savedCount=listRows('saved').length;
+  $('savedCount').textContent=savedCount;
+  $('savedCount').hidden=!savedCount;
+  const view=new URLSearchParams(location.hash.slice(1)).get('view');
+  setView(Object.hasOwn(personalKeys,view)?view:'all');
+  for (const tab of document.querySelectorAll('button[data-view]')) {
+    tab.addEventListener('click',()=>switchView(tab.dataset.view));
+  }
+  for (const id of ['resultsBody','mobileResults','drawerContent']) {
+    $(id).addEventListener('click',vehicleAction);
+  }
+  $('emptyList').addEventListener('click',e=>{
+    if (e.target.closest('[data-browse]')) switchView('all');
+    if (e.target.closest('[data-reset]')) reset();
+  });
+  $('clearHistory').onclick=()=>$('clearDialog').showModal();
+  $('keepHistory').onclick=()=>$('clearDialog').close();
+  $('confirmClear').onclick=()=>{
+    $('clearDialog').close();
+    changePersonal('history','clear');
+  };
+  window.addEventListener('storage',e=>{
+    for (const [name,key] of Object.entries(personalKeys)) {
+      if (e.key!==key && e.key!==null) continue;
+      loadPersonal(name);
+      refreshPersonal(name);
+    }
+  });
+}
+
+// ONE dry container examples in mm and kg. Check door clearance separately from the interior.
+const containerTypes = [
+  {code:'20GP', title:'20 英尺普柜', length:5898, width:2350, height:2390, doorW:2340, doorH:2280, payload:28330},
+  {code:'40GP', title:'40 英尺普柜', length:12032, width:2350, height:2390, doorW:2340, doorH:2280, payload:26840},
+  {code:'40HQ', title:'40 英尺高柜', length:12032, width:2350, height:2695, doorW:2340, doorH:2585, payload:28800},
+  {code:'45HQ', title:'45 英尺高柜', length:13556, width:2352, height:2697, doorW:2340, doorH:2585, payload:27850}
+];
+const freightDialog = $('freightDialog');
+let cargoRecord = null;
+let copySummary = '';
+const fmtNumber = (value, digits=0) => value.toLocaleString('en-US',{
+  maximumFractionDigits:digits, minimumFractionDigits:digits
+});
+function fromBulletin(r) {
+  const read = key => /^\d+$/.test(r[key]) && Number(r[key])>0 ? Number(r[key]) : null;
+  return {length:read('AA'), width:read('AB'), height:read('AC'), weight:read('X')};
+}
+function cubicMetres(cargo) {
+  const {length,width,height}=cargo;
+  if (![length,width,height].every(n=>Number.isFinite(n) && n>0)) return null;
+  return length*width*height/1e9;
+}
+function shippingCost(cargo,count,rate) {
+  const volume=cubicMetres(cargo);
+  const total=volume && count ? volume*count : null;
+  return {volume, total, unitFare:volume && rate ? volume*rate : null,
+    fare:total && rate ? total*rate : null};
+}
+function checkFit(cargo,box,margin) {
+  if (![box.length,box.width,box.height,box.doorW,box.doorH].every(n=>n>0)) {
+    return {tone:'pending',status:'待补箱规',note:'请填入箱内尺寸和箱门尺寸'};
+  }
+  if (!cubicMetres(cargo) || margin===null) {
+    return {tone:'pending',status:'待测算',note:'请补齐车辆尺寸和预留量'};
+  }
+  const gaps=[
+    ['箱长',box.length-cargo.length-margin],
+    [box.doorW<=box.width?'门宽':'内宽',Math.min(box.doorW,box.width)-cargo.width-margin],
+    [box.doorH<=box.height?'门高':'内高',Math.min(box.doorH,box.height)-cargo.height-margin]
+  ];
+  const issues=gaps.filter(([,gap])=>gap<0).map(([key,gap])=>key+'差 '+fmtNumber(-gap)+' mm');
+  if (box.payload && cargo.weight>box.payload) {
+    issues.push('超重 '+fmtNumber(cargo.weight-box.payload,2)+' kg');
+  }
+  if (issues.length) return {tone:'fail',status:'无法直装',note:issues.join(' · ')};
+  const tight=gaps.some(([,gap])=>gap===0);
+  const weightKnown=Boolean(cargo.weight && box.payload);
+  const status=!weightKnown?'待核载重':tight?'临界尺寸':'可直装';
+  const note='长 / 宽 / 高余量 '+gaps.map(([,gap])=>fmtNumber(gap)).join(' / ')+' mm';
+  return {tone:weightKnown && !tight?'pass':'pending',status,note};
+}
+function numericInput(id) {
+  const el=$(id);
+  return el.value && el.validity.valid ? el.valueAsNumber : null;
+}
+function boxMarkup(box,result) {
+  const dims=[box.length,box.width,box.height].map(v=>v||'—').join(' × ');
+  return `<div class="fit-card ${result.tone}">
+    <div class="fit-title"><div>${icon('box')}<b>${box.code}</b> <span>${box.title}</span></div>
+    <span class="fit-status">${result.status}</span></div>
+    <div class="fit-note">${result.note}</div>
+    <div class="fit-spec">内尺寸 ${dims} mm · 门 ${box.doorW||'—'} × ${box.doorH||'—'} mm · 载重 ${box.payload?fmtNumber(box.payload)+' kg':'待填'}</div>
+  </div>`;
+}
+function calculateShipping() {
+  const cargo={length:numericInput('cargoLength'),width:numericInput('cargoWidth'),
+    height:numericInput('cargoHeight'),weight:numericInput('cargoWeight')};
+  const count=numericInput('cargoCount');
+  const margin=numericInput('fitMargin');
+  const rate=numericInput('freightRate');
+  const currency=$('freightCurrency').value;
+  const cost=shippingCost(cargo,count,rate);
+  const cbm=n=>n===null?'—':fmtNumber(n,3)+' m³';
+  const fare=n=>n===null?'—':currency+' '+fmtNumber(n,2);
+  const validInputs = [...freightDialog.querySelectorAll('input[type=number]')]
+    .filter(input=>!input.closest('[hidden]') && !input.closest('#customBox'));
+  const invalid=validInputs.find(el=>!el.validity.valid && !el.validity.valueMissing);
+  let hint='请填写实际出运外廓尺寸。';
+  if (cargoRecord) hint='默认取公告外廓尺寸和整备质量，可按实际出运数据调整。';
+  if (!cost.volume) hint='请补齐大于零的长、宽、高，单位为毫米。';
+  else if (!count) hint='请填写出运台数（1–9,999 台）。';
+  else if (margin===null) hint='请填写非负整数预留量。';
+  if (invalid) hint='请检查标红的数值，尺寸和台数需为整数。';
+  $('cargoHint').textContent=hint;
+  $('freightSummary').innerHTML=`<div>单车体积<strong>${cbm(cost.volume)}</strong></div>
+    <div>合计体积<strong>${cbm(cost.total)}</strong></div>
+    <div>单车运费<strong>${fare(cost.unitFare)}</strong></div>
+    <div>合计运费<strong>${fare(cost.fare)}</strong></div>`;
+  const boxes=containerTypes.slice();
+  if (!$('customBox').hidden) {
+    boxes.unshift({code:'自定义',title:'干货箱',length:numericInput('customLength'),width:numericInput('customWidth'),
+      height:numericInput('customHeight'),doorW:numericInput('customDoorW'),doorH:numericInput('customDoorH'),
+      payload:numericInput('customPayload')});
+  }
+  const results=boxes.map(box=>checkFit(cargo,box,margin));
+  $('fitResults').innerHTML=boxes.map((box,i)=>boxMarkup(box,results[i])).join('');
+  const description=cargoRecord?[cargoRecord.D,cargoRecord.J,cargoRecord.K].join(' · '):'自填车辆';
+  copySummary=[
+    description+' · '+count+' 台',
+    [cargo.length,cargo.width,cargo.height].join(' × ')+' mm'+(cargo.weight?' · '+cargo.weight+' kg / 台':''),
+    '单车 '+cbm(cost.volume)+' · 合计 '+cbm(cost.total),
+    ...(rate?['运价 '+currency+' '+rate+' / m³','单车 '+fare(cost.unitFare)+' · 合计 '+fare(cost.fare)]:[]),
+    '单车直装测算（各方向预留 '+margin+' mm）',
+    ...results.map((r,i)=>boxes[i].code+' '+r.status+' · '+r.note),
+    '散杂船按体积估算，实箱尺寸与费用以承运人确认为准。'
+  ].join('\n');
+  $('copyFreight').disabled=!cost.total || margin===null || Boolean(invalid);
+  $('copyNote').textContent='';
+}
+function setCargo(r) {
+  cargoRecord=r;
+  const data=r?fromBulletin(r):{};
+  $('cargoModel').hidden=!r;
+  $('cargoModel').textContent=r?[r.D,r.category,r.J,r.K].join(' · '):'';
+  $('cargoLookup').value='';
+  $('cargoMatches').hidden=true;
+  for (const key of ['Length','Width','Height','Weight']) {
+    $('cargo'+key).value=data[key.toLowerCase()]??'';
+  }
+  $('cargoCount').value='1';
+  calculateShipping();
+}
+function openFreight(r) {
+  if (r || !$('cargoHint').textContent) setCargo(r||null);
+  else calculateShipping();
+  $('cargoMatches').hidden=true;
+  freightDialog.showModal();
+  freightDialog.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function suggestCargo() {
+  const query=$('cargoLookup').value.trim();
+  const panel=$('cargoMatches');
+  panel.hidden=!query;
+  if (!query) return;
+  const matches=L.filter(records,{query});
+  const list=matches.slice(0,35).map(r=>`<button type="button" data-cargo="${r.__index}">
+    <b>${escape(r.D)} · ${escape(r.J)} / ${escape(r.K)}</b>
+    <span>${escape(r.G)} · ${escape(r.F)} · 轴距 ${escape(r.H||'—')} mm</span></button>`);
+  if (!matches.length) list.push('<p>未找到配置，可直接填写下方尺寸。</p>');
+  if (matches.length>35) list.push('<p>显示前 35 项，请补充轴距或区分号缩小范围。</p>');
+  panel.innerHTML=list.join('');
+}
+function setupFreight() {
+  $('freightBtn').onclick=()=>openFreight();
+  $('closeFreight').onclick=()=>freightDialog.close();
+  freightDialog.addEventListener('close',()=>{
+    if ($('overlay').hidden) document.body.style.overflow='';
+  });
+  $('manualCargo').onclick=()=>{setCargo(null);$('cargoLength').focus();};
+  $('cargoLookup').addEventListener('input',suggestCargo);
+  $('cargoLookup').addEventListener('focus',suggestCargo);
+  $('cargoLookup').addEventListener('keydown',e=>{
+    if (e.key==='Enter' && !$('cargoMatches').hidden) $('cargoMatches').querySelector('button')?.click();
+  });
+  freightDialog.addEventListener('click',e=>{
+    const choice=e.target.closest('[data-cargo]');
+    if (choice) setCargo(byIndex.get(Number(choice.dataset.cargo)));
+    if (!e.target.closest('.cargo-picker')) $('cargoMatches').hidden=true;
+  });
+  freightDialog.addEventListener('focusin',e=>{
+    if (!e.target.closest('.cargo-picker')) $('cargoMatches').hidden=true;
+  });
+  freightDialog.addEventListener('input',e=>{
+    if (e.target.id!=='cargoLookup') calculateShipping();
+  });
+  $('customToggle').onclick=()=>{
+    const box=$('customBox');
+    box.hidden=!box.hidden;
+    $('customToggle').textContent=box.hidden?'＋ 自定义箱型':'收起自定义箱型';
+    $('customToggle').setAttribute('aria-expanded',String(!box.hidden));
+    calculateShipping();
+  };
+  $('copyFreight').onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(copySummary);
+      $('copyNote').textContent='已复制测算结果';
+    } catch {
+      const text=document.createElement('textarea');
+      text.value=copySummary;
+      freightDialog.appendChild(text);
+      text.select();
+      if (document.execCommand('copy')) {
+        $('copyNote').textContent='已复制测算结果';
+        text.remove();
+      } else $('copyNote').textContent='请手动复制下方文字';
+    }
+  };
+}
+
 const gvwOptions=[['lt4500','≤ 4,500 kg'],['4500-7500','4,501–7,500 kg'],['7500-12000','7,501–12,000 kg'],['12000-18000','12,001–18,000 kg'],['gt18000','＞18,000 kg']];
-function gvwOptionIds(){const others=L.filter(records,qState,'gvw');return new Set(gvwOptions.filter(([value])=>others.some(r=>L.gvwMatch(r.V,value))).map(([value])=>value));}
-function refreshGVW(){const allowed=gvwOptionIds(),select=filterSelects.gvw;if(qState.filters.gvw&&!allowed.has(qState.filters.gvw))qState.filters.gvw='';select.innerHTML='';select.add(new Option('不限总质量',''));for(const [value,label] of gvwOptions)if(allowed.has(value))select.add(new Option(label,value));select.value=qState.filters.gvw;}
-function updateFilterOptions(){
- refreshGVW();
- for(const [k,select] of Object.entries(filterSelects)){
-  if(k==='gvw')continue;
-  const candidates=L.filter(records,qState,k);
+function gvwOptionIds(rows){const others=L.filter(rows,qState,'gvw');return new Set(gvwOptions.filter(([value])=>others.some(r=>L.gvwMatch(r.V,value))).map(([value])=>value));}
+function refreshGVW(rows){const allowed=gvwOptionIds(rows),select=filterSelects.gvw;if(qState.filters.gvw)allowed.add(qState.filters.gvw);select.innerHTML='';select.add(new Option('不限总质量',''));for(const [value,label] of gvwOptions)if(allowed.has(value))select.add(new Option(label,value));select.value=qState.filters.gvw;}
+function updateFilterOptions(rows) {
+ let advancedCount=0;
+ for (const [k,select] of Object.entries(filterSelects)) {
+  const advanced=$('advancedDetails').contains(select);
+  select.classList.toggle('chosen',Boolean(qState.filters[k]));
+  if (advanced && qState.filters[k]) advancedCount++;
+  if (k==='gvw' || (advanced && $('advancedDetails').hidden)) continue;
+  const candidates=L.filter(rows,qState,k);
   const set=new Set(candidates.map(r=>canonical(k,getRaw(r,k))).filter(v=>v&&v!=='/'));
   if(k==='quoteState') {
     set.add('已询价');
@@ -604,20 +1612,99 @@ function updateFilterOptions(){
   select.appendChild(items);
   select.value=qState.filters[k]||'';
  }
+ $('moreCount').textContent=advancedCount?' ('+advancedCount+')':'';
 }
 function searchChanged(){qState.page=1;renderAll(true);saveHash();}
 function currentPageRecords(){const first=(qState.page-1)*qState.pageSize;return filtered.slice(first,first+qState.pageSize);}
 function orderResults(list){const arr=list.slice();const mode=qState.sort;
- if(mode==='recent')arr.sort((a,b)=>L.numeric(b.C)-L.numeric(a.C));
+ if(mode==='recent' && currentView==='all')arr.sort((a,b)=>L.numeric(b.C)-L.numeric(a.C));
  if(mode==='series')arr.sort((a,b)=>String(a.D).localeCompare(String(b.D),'zh',{numeric:true})||L.numeric(b.C)-L.numeric(a.C));
  if(mode==='gvw')arr.sort((a,b)=>(L.numeric(a.V)||1e9)-(L.numeric(b.V)||1e9));
  if(mode==='wheelbase')arr.sort((a,b)=>(L.numeric(a.H)||1e9)-(L.numeric(b.H)||1e9));
  return arr;
 }
-function summary(r){return `<div class="row-title">${escape(r.D||'未分类车型')}</div><span class="row-sub">${escape(r.G||'车辆类型未填写')}</span>${quoteSummary(r)}`;}
-function tableRow(r){const checked=selected.has(r.__index)?'checked':'';return `<tr data-row="${r.__index}"><td><input class="row-check" type="checkbox" data-select="${r.__index}" aria-label="选择 ${escape(r.D)} ${escape(r.K)}" ${checked}></td><td>${summary(r)}</td><td><div class="code-main">${escape(r.J||'未填写')}</div><div class="code-sub">${escape(r.K||'未填写')}</div></td><td class="value-bold">${escape(r.M||'未填写')}</td><td class="value-bold">${escape(formatUnit('H',r.H))}</td><td class="value-bold">${escape(formatUnit('V',r.V))}</td><td><button class="detail-link" type="button" data-detail="${r.__index}">查看详情 →</button></td></tr>`;}
-function mobileCard(r){return `<article class="mobile-card" data-row="${r.__index}"><div class="mobile-card-head">${summary(r)}</div><div class="code-main">${escape(r.J||'—')}</div><div class="code-sub">区分号：${escape(r.K||'—')}</div><div class="mobile-card-grid"><div><span>发动机 / 电机</span><b>${escape(r.M||'未填写')}</b></div><div><span>轴距</span><b>${escape(formatUnit('H',r.H))}</b></div><div><span>总质量</span><b>${escape(formatUnit('V',r.V))}</b></div></div><div class="mobile-card-bottom"><label><input type="checkbox" data-select="${r.__index}" ${selected.has(r.__index)?'checked':''}> 加入对比</label><button class="detail-link" data-detail="${r.__index}" type="button">查看配置 →</button></div></article>`;}
-function renderAll(updateOptions=false){if(updateOptions)refreshGVW();filtered=orderResults(L.filter(records,qState));const pages=Math.max(1,Math.ceil(filtered.length/qState.pageSize));qState.page=Math.min(Math.max(1,qState.page),pages);$('metricFound').textContent=filtered.length.toLocaleString('zh-CN');$('resultCount').textContent=filtered.length.toLocaleString('zh-CN');$('resultsSummary').textContent=filtered.length?'选择记录查看完整技术配置，或加入对比。':'没有匹配结果，请尝试调整关键词或清除部分筛选条件。';const subset=currentPageRecords();if(subset.length){$('resultsBody').innerHTML=subset.map(tableRow).join('');$('mobileResults').innerHTML=subset.map(mobileCard).join('');}else{$('resultsBody').innerHTML='<tr><td colspan="7"><div class="empty"><div class="empty-icon">⌕</div><strong>没有找到匹配的车辆公告</strong>请尝试其他型号、发动机或移除筛选条件。</div></td></tr>';$('mobileResults').innerHTML='<div class="empty"><div class="empty-icon">⌕</div><strong>没有找到匹配的公告</strong>请调整搜索条件</div>';}const start=filtered.length?(qState.page-1)*qState.pageSize+1:0,end=Math.min(qState.page*qState.pageSize,filtered.length);$('pageInfo').textContent=`显示 ${start}–${end} 条，共 ${filtered.length.toLocaleString()} 条 · 第 ${qState.page}/${pages} 页`;$('prevPage').disabled=qState.page<=1;$('nextPage').disabled=qState.page>=pages;updateSelectionBar();if(updateOptions)updateFilterOptions();}
+function summary(r) {
+  const time=lists[currentView]?.get(r.configId);
+  const stamp=time?new Date(time).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}):'';
+  const tag=r.category==='底盘'?'chassis':'complete';
+  return `<div class="row-title">${escape(r.D||'未分类车型')}<span class="kind ${tag}">${r.category}</span></div>
+    <span class="row-sub">${escape(r.G||'未填写')}</span>${quoteSummary(r)}
+    ${stamp?`<time>${currentView==='saved'?'收藏':'浏览'}于 ${stamp}</time>`:''}`;
+}
+function compareBox(r) {
+  return `<input class="row-check" type="checkbox" data-select="${r.__index}"
+    aria-label="对比 ${escape(r.D)} ${escape(r.K)}" ${selected.has(r.__index)?'checked':''}>`;
+}
+function measureButton(r) {
+  const volume=cubicMetres(fromBulletin(r));
+  const title=volume?'海运测算 · '+[r.AA,r.AB,r.AC].join(' × ')+' mm':'手动补齐尺寸';
+  return `<button class="measure-btn" type="button" data-freight="${r.__index}" title="${title}" aria-label="海运测算 ${escape(r.K)}">
+    ${icon('box')}${volume?fmtNumber(volume,3):'补尺寸'}</button>`;
+}
+function rowActions(r) {
+  const remove=currentView==='history' ? `<button class="icon-btn" data-forget="${r.__index}"
+    title="移除浏览记录" aria-label="移除浏览记录 ${escape(r.K)}">${icon('x')}</button>` : '';
+  return `<div class="row-actions">${saveButton(r)}
+    <button class="detail-link" type="button" data-detail="${r.__index}">详情${icon('right')}</button>${remove}</div>`;
+}
+function integerCell(raw) {
+  return /^\d+$/.test(raw)?fmtNumber(Number(raw)):escape(raw||'—');
+}
+function tableRow(r) {
+  return `<tr data-row="${r.__index}" class="${selected.has(r.__index)?'selected-row':''}">
+    <td class="col-check">${compareBox(r)}</td>
+    <td>${summary(r)}</td>
+    <td><div class="code-main">${escape(r.J)}</div><span class="row-sub">${escape(r.K)}</span></td>
+    <td>${escape(r.M||'未填写')}<span class="row-sub">${escape(r.F||'未填写')}</span></td>
+    <td>${integerCell(r.H)}</td><td>${integerCell(r.V)}</td>
+    <td>${measureButton(r)}</td><td class="col-ops">${rowActions(r)}</td>
+  </tr>`;
+}
+function mobileCard(r) {
+  return `<article class="mobile-card" data-row="${r.__index}">
+    <div class="mobile-card-head"><div>${summary(r)}</div>${rowActions(r)}</div>
+    <div class="code-main">${escape(r.J)} · ${escape(r.K)}</div>
+    <div class="mobile-card-grid">
+      <div>发动机 / 电机<b>${escape(r.M||'—')}</b></div><div>驾驶室<b>${escape(r.F||'—')}</b></div>
+      <div>轴距<b>${escape(formatUnit('H',r.H))}</b></div><div>总质量<b>${escape(formatUnit('V',r.V))}</b></div>
+    </div>
+    <div class="mobile-card-bottom"><label>${compareBox(r)} 加入对比</label><div>单车体积 ${measureButton(r)} m³</div></div>
+  </article>`;
+}
+function emptyMessage(hasRecords) {
+  if (hasRecords || currentView==='all') {
+    return `${icon('find')}<strong>未找到匹配的车辆</strong><button class="ghost-link" data-reset>清除搜索条件</button>`;
+  }
+  const saved=currentView==='saved';
+  return `${icon(saved?'star':'clock')}<strong>${saved?'还没有收藏的车型':'暂无浏览记录'}</strong>
+    <p>${saved?'点击车型旁的星标，即可在这里快速找到它。':'打开车辆详情后，最近浏览的配置会显示在这里。'}</p>
+    <button class="secondary-btn" data-browse>前往车辆查询</button>`;
+}
+function renderAll(updateOptions=false) {
+  const rows=listRows(currentView);
+  if (updateOptions) refreshGVW(rows);
+  filtered=orderResults(L.filter(rows,qState));
+  const pages=Math.max(1,Math.ceil(filtered.length/qState.pageSize));
+  qState.page=Math.min(Math.max(1,qState.page),pages);
+  $('resultCount').textContent=fmtNumber(filtered.length);
+  $('resultsSummary').hidden=true;
+  $('clearSearch').hidden=!qState.query;
+  $('clearHistory').disabled=!rows.length;
+  $('exportBtn').disabled=!filtered.length && !selected.size;
+  const subset=currentPageRecords();
+  $('resultsBody').innerHTML=subset.map(tableRow).join('');
+  $('mobileResults').innerHTML=subset.map(mobileCard).join('');
+  $('emptyList').hidden=Boolean(subset.length);
+  if (!subset.length) $('emptyList').innerHTML=emptyMessage(Boolean(rows.length));
+  const start=(qState.page-1)*qState.pageSize+1;
+  $('pagination').hidden=!subset.length;
+  $('pageInfo').textContent=`${start}–${start+subset.length-1} / ${fmtNumber(filtered.length)} 条 · 第 ${qState.page} / ${pages} 页`;
+  $('prevPage').disabled=qState.page<=1;
+  $('nextPage').disabled=qState.page>=pages;
+  updateSelectionBar();
+  if (updateOptions) updateFilterOptions(rows);
+}
+
 function updateSelectionBar(){const n=selected.size;$('selectionBar').hidden=!n;$('selectionCount').textContent=n;$('compareBtn').disabled=n<2;$('compareBtn').textContent=n<2?'还需选择1条':'⇄ 对比 '+n+' 条公告';}
 function toggleSelection(i,shouldSelect){if(shouldSelect){if(selected.size>=3&&!selected.has(i)){toast('最多同时对比3条公告');renderAll();return;}selected.add(i);}else selected.delete(i);renderAll();}
 function closeButton(){return '<button class="drawer-close" data-close type="button" aria-label="关闭">×</button>';}
@@ -625,8 +1712,55 @@ function fieldRows(keys,r){let str='';for(const k of keys){const f=DB.fields.fin
 const groups=[['基本身份信息','identity'],['主要技术参数','technical'],['标准配置','standard'],['选配配置','optional'],['公告信息','main']];
 function detailSections(r){return groups.map(([title,g],i)=>{const keys=DB.fields.filter(f=>f.group===g).map(f=>f.key);return `<details class="section-card" ${i<3?'open':''}><summary>${title} <span class="muted small">${keys.filter(k=>r[k]&&r[k]!=='/').length} 项有数据</span></summary><table><tbody>${fieldRows(keys,r)}</tbody></table></details>`;}).join('');}
 function getRecommendations(r){const result=L.recommendations(r,records,5);if(!result.length)return '<div class="muted small">暂无相同车型系列的可推荐公告。</div>';return result.map(({r:rr,match})=>{const diffs=['M','N','H','V','AW','AU','BD'].filter(k=>L.norm(rr[k])!==L.norm(r[k]));const titles={M:'发动机',N:'功率',H:'轴距',V:'总质量',AW:'变速箱',AU:'板簧',BD:'后桥'};const show=diffs.slice(0,3).map(k=>titles[k]).join('、')||'其余配置';return `<div class="recommend-item"><div><span class="match-chip">${escape(match.why.join(' · ')||'同车型系列')}</span><div><strong>${escape(rr.D)} · ${escape(rr.K)}</strong></div><p>${escape(rr.J)} · ${escape(rr.M||'未填写')} · ${escape(formatUnit('H',rr.H))}</p><p>主要差异：${escape(show)}</p></div><div class="recommend-actions"><button data-recommend-detail="${rr.__index}" type="button">查看详情</button><button data-recommend-compare="${rr.__index}" type="button">与当前车对比</button></div></div>`;}).join('');}
-function viewDetail(i){const r=byIndex.get(i);if(!r){toast('未找到该公告');return;}detailRecord=r;showAllFields=false;drawDetail();openOverlay('drawer');$('detailDrawer').scrollTop=0;}
-function drawDetail(){const r=detailRecord;if(!r)return;$('drawerContent').innerHTML=`<div class="drawer-header"><div><div class="drawer-overline">VEHICLE BULLETIN · CONFIGURATION DETAIL</div><h2>${escape(r.D||'车辆公告')} <span style="color:#84a4b9;font-size:13px">${escape(r.G||'')}</span></h2><p>${escape(r.J||'—')} · 结构区分号 ${escape(r.K||'—')} · 序号 ${escape(r.C||'—')}</p></div>${closeButton()}</div><div class="drawer-content"><div class="drawer-alert">${escape(r.editionSource)} · 公告批次 ${escape(L.display(r.AH))} · ${escape(L.display(r.E))} · ${escape(L.display(r.emission))} · 公告有效性待核实</div><div class="drawer-summary"><div class="fact-card"><span>总质量 GVW</span><b>${escape(formatUnit('V',r.V))}</b></div><div class="fact-card"><span>轴距</span><b>${escape(formatUnit('H',r.H))}</b></div><div class="fact-card"><span>发动机 / 电机</span><b>${escape(r.M||'未填写')}</b></div><div class="fact-card"><span>驱动形式</span><b>${escape(r.I||'—')}</b></div></div><section id="quoteBox">${quotePanel(r)}</section>${relatedPanel(r)}<div class="drawer-actions"><button type="button" class="secondary-btn" data-copy="${r.__index}">复制参数</button><button type="button" class="secondary-btn" data-single-compare="${r.__index}">${selected.has(r.__index)?'已加入对比':'加入对比'}</button><button type="button" class="primary-btn" data-single-export="${r.__index}">导出此公告</button><a class="secondary-btn translate-record" href="${googleTranslateUrl(googleTranslateText([r]))}" target="_blank" rel="noopener noreferrer">🌐 Google翻译核对</a></div><label class="small muted" style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="showMissing" ${showAllFields?'checked':''}> 显示所有未填写或不适用的字段</label>${detailSections(r)}<section class="drawer-recommend"><h3>◇ 相近配置推荐</h3><p class="recommend-sub">优先匹配相同车型、车辆类型、轴距、总质量和驱动形式，最多推荐5条。推荐不等于可直接替代。</p>${getRecommendations(r)}</section></div>`;}
+function viewDetail(i) {
+  const r=byIndex.get(i);
+  if (!r) return toast('未找到该公告');
+  detailRecord=r;
+  showAllFields=false;
+  drawDetail();
+  openOverlay('drawer');
+  $('detailDrawer').scrollTop=0;
+  changePersonal('history','keep',r);
+}
+function drawDetail() {
+  const r=detailRecord;
+  if (!r) return;
+  const volume=cubicMetres(fromBulletin(r));
+  const facts=[['总质量','V'],['轴距','H'],['发动机 / 电机','M'],['驱动形式','I']];
+  const dimensions=['AA','AB','AC'].map(k=>Number(r[k])>0?escape(r[k]):'—').join(' × ');
+  $('drawerContent').innerHTML=`
+    <div class="drawer-header">
+      <div>
+        <h2>${escape(r.D||'车辆公告')} <span>${escape(r.G)}</span></h2>
+        <p>${escape(r.J)} · 结构区分号 ${escape(r.K)} · ${escape(r.C)}</p>
+      </div>
+      <div class="detail-head-actions">${saveButton(r,true)}${closeButton()}</div>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-alert">${escape(r.editionSource)} · 公告批次 ${escape(L.display(r.AH))} · ${escape(L.display(r.E))} · ${escape(L.display(r.emission))} · 公告有效性待核实</div>
+      <div class="drawer-summary">${facts.map(([name,key])=>`<div class="fact-card"><span>${name}</span><b>${escape(formatUnit(key,r[key]))}</b></div>`).join('')}</div>
+      <div class="detail-freight">
+        <div>${icon('box')}<span>外廓尺寸 <b>${dimensions} mm</b></span>
+          <span>单车体积 <b>${volume?fmtNumber(volume,3)+' m³':'待补尺寸'}</b></span></div>
+        <button type="button" class="secondary-btn" data-freight="${r.__index}">${icon('ship')}海运测算</button>
+      </div>
+      <section id="quoteBox">${quotePanel(r)}</section>
+      ${relatedPanel(r)}
+      <div class="drawer-actions">
+        <button type="button" class="secondary-btn" data-copy="${r.__index}">复制参数</button>
+        <button type="button" class="secondary-btn" data-single-compare="${r.__index}">${selected.has(r.__index)?'移出对比':'加入对比'}</button>
+        <a class="secondary-btn translate-record" href="${googleTranslateUrl(googleTranslateText([r]))}" target="_blank" rel="noopener noreferrer">翻译核对 ↗</a>
+        <button type="button" class="primary-btn" data-single-export="${r.__index}">${icon('download')}导出此公告</button>
+      </div>
+      <label class="show-missing"><input type="checkbox" id="showMissing" ${showAllFields?'checked':''}> 显示未填写或不适用的字段</label>
+      <div id="specSections">${detailSections(r)}</div>
+      <section class="drawer-recommend">
+        <h3>相近配置推荐</h3>
+        <p class="recommend-sub">按同车系、车辆类型、轴距、总质量和驱动形式匹配，最多显示 5 条。</p>
+        ${getRecommendations(r)}
+      </section>
+    </div>`;
+}
 function showModal(html,kind){modalMode=kind;$('modalContent').innerHTML=html;openOverlay('modal');}
 function modalShell(title,subtitle,body,cls=''){return `<div class="modal ${cls}"><div class="modal-head"><div><h2>${title}</h2><p>${subtitle}</p></div><button type="button" class="modal-close" data-close aria-label="关闭">×</button></div><div class="modal-body">${body}</div></div>`;}
 function selectedRecords(){return [...selected].map(i=>byIndex.get(i)).filter(Boolean);}
@@ -641,7 +1775,7 @@ function exportModal(forced){const info=forced?.length?'当前公告':selected.s
 const opts=[['cn','中文完整技术参数表','单车使用三列分组表；批量导出使用字段列表。'],['en','英文完整技术参数表','单车采用与参考图片相似的三列表格，包含获准发布的全部技术资料。'],['client','英文客户配置表（完整标准配置）','按参考图的三列表格，包含全部已填写的基本身份信息、主要技术参数和标准配置；不混入选配和公告流程。最多10辆。'],['compare','中英文车辆对比表','2–3条公告对比，逐项体现配置差异。']];
 const markup=opts.map(([id,label,desc])=>`<label class="export-choice"><input type="radio" name="exportType" value="${id}" ${((forced?.length===1?'client':'cn')===id)?'checked':''} ${id==='compare'&&selected.size<2&&(!forced||forced.length<2)?'disabled':''}><div><b>${label}</b><span>${desc}</span></div></label>`).join('');
 const proxyReady=!!window.AK_GOOGLE_TRANSLATION_PROXY;
-const translateMarkup=`<div class="translation-panel"><div class="translation-head"><b>🌐 Google 翻译</b><a href="${googleTranslateUrl(googleTranslateText(forced||selectedRecords().slice(0,1)))}" target="_blank" rel="noopener noreferrer">在谷歌翻译中核对中文配置 ↗</a></div><label class="online-translation"><input type="checkbox" id="useGoogleTranslate" ${!proxyReady?'disabled':''}><span>导出时联网调用 Google Cloud Translation（仅限 10 辆车以内）</span></label><p>${proxyReady?'已配置翻译代理；翻译失败时将明确保留中文待校对。':'自动联网翻译尚未启用：需要部署独立安全代理并配置 Google Cloud Translation API 凭据。当前可使用内置术语翻译，或通过上方链接手动在 Google 翻译核对。'}</p></div>`;
+const translateMarkup=`<div class="translation-panel"><div class="translation-head"><b>Google 翻译</b><a href="${googleTranslateUrl(googleTranslateText(forced||selectedRecords().slice(0,1)))}" target="_blank" rel="noopener noreferrer">在谷歌翻译中核对中文配置 ↗</a></div><label class="online-translation"><input type="checkbox" id="useGoogleTranslate" ${!proxyReady?'disabled':''}><span>导出时联网调用 Google Cloud Translation（仅限 10 辆车以内）</span></label><p>${proxyReady?'已配置翻译代理；翻译失败时将明确保留中文待校对。':'自动联网翻译尚未启用：需要部署独立安全代理并配置 Google Cloud Translation API 凭据。当前可使用内置术语翻译，或通过上方链接手动在 Google 翻译核对。'}</p></div>`;
 showModal(modalShell('导出车辆技术资料',`${info} · Excel (.xlsx)`,`<div>${markup}</div>${translateMarkup}<div class="export-choices-footer"><span>英文机器翻译仅供参考；汽车技术术语需人工确认。</span><button class="primary-btn" type="button" data-download>生成 Excel 文件 ↓</button></div>`,'sm'),'export');window.__forcedExport=forced||null;}
 function exportValue(f,r,language,translations){let val=formatField(f.key,r[f.key]);if(val==='未填写')return language==='en'?'Not provided':'';if(language==='en')val=translations?.get(val)||L.en(val);return val;}
 function completeRows(recs,language,translations){const fields=DB.fields;return [[...fields.map(f=>language==='en'?f.en:(f.group==='standard'?'标配·':f.group==='optional'?'选配·':'')+f.zh)],...recs.map(r=>fields.map(f=>exportValue(f,r,language,translations)))];}
@@ -700,10 +1834,22 @@ async function buildExport(kind,forced){const chosen=forced?.length?forced:(sele
 function copyText(text){if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板')).catch(()=>fallbackCopy(text));return fallbackCopy(text);}
 function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('已复制到剪贴板');}catch(e){toast('复制失败，请手动选择内容');}ta.remove();}
 function copySpec(r){const keys=['D','G','J','K','E','F','M','N','I','H','V','W','X','AA','AB','AC','U','L','AW','AU','AV','BC','BD','BP','AP','AQ'];const lines=['AUTOKING 车辆技术参数',...keys.filter(k=>r[k]&&r[k]!=='/').map(k=>`${DB.fields.find(f=>f.key===k)?.zh||k}：${formatField(k,r[k])}`),'注：公告有效性及实际装配需核实。'];copyText(lines.join('\n'));}
-function saveHash(){if(location.protocol==='file:'||location.protocol==='about:'||location.protocol==='data:')return;const p=new URLSearchParams();if(qState.query)p.set('q',qState.query);for(const k of allKeys)if(k!=='quoteState' && qState.filters[k])p.set(k,qState.filters[k]);const s=p.toString();history.replaceState(null,'',location.pathname+location.search+(s?'#'+s:''));}
+function saveHash(){if(location.protocol==='file:'||location.protocol==='about:'||location.protocol==='data:')return;const p=new URLSearchParams();if(currentView!=='all')p.set('view',currentView);if(qState.query)p.set('q',qState.query);for(const k of allKeys)if(k!=='quoteState' && qState.filters[k])p.set(k,qState.filters[k]);const s=p.toString();history.replaceState(null,'',location.pathname+location.search+(s?'#'+s:''));}
 function loadHash(){const p=new URLSearchParams(location.hash.replace(/^#/,''));qState.query=p.get('q')||'';for(const k of allKeys)qState.filters[k]=p.get(k)||'';$('globalSearch').value=qState.query;Object.entries(filterSelects).forEach(([k,el])=>{if(k==='gvw')el.value=qState.filters[k];});}
 function reset(){qState.query='';qState.filters=Object.fromEntries(allKeys.map(k=>[k,'']));qState.page=1;$('globalSearch').value='';for(const [k,sel] of Object.entries(filterSelects))sel.value='';renderAll(true);saveHash();}
-function initEvents(){let timeout;
+function initEvents(){
+ let timeout;
+ setupFreight();
+ $('searchForm').addEventListener('submit',e=>{
+   e.preventDefault();
+   clearTimeout(timeout);
+   searchChanged();
+   $('resultsSection').scrollIntoView({block:'start'});
+ });
+ $('advancedToggle').addEventListener('click',()=>{
+   toggleAdvanced($('advancedDetails').hidden);
+   if (!$('advancedDetails').hidden) updateFilterOptions(listRows(currentView));
+ });
  $('globalSearch').addEventListener('input',e=>{qState.query=e.target.value;clearTimeout(timeout);timeout=setTimeout(searchChanged,140);});
  $('clearSearch').addEventListener('click',()=>{qState.query='';$('globalSearch').value='';searchChanged();$('globalSearch').focus();});
  $('resetFilters').addEventListener('click',reset);
@@ -712,19 +1858,36 @@ function initEvents(){let timeout;
  $('pageSize').addEventListener('change',e=>{qState.pageSize=Number(e.target.value);qState.page=1;renderAll();});
  $('prevPage').addEventListener('click',()=>{qState.page--;renderAll();$('resultsSection')?.scrollIntoView({block:'start'});});
  $('nextPage').addEventListener('click',()=>{qState.page++;renderAll();document.querySelector('.results-section').scrollIntoView({block:'start'});});
- for(const id of ['resultsBody','mobileResults'])$(id).addEventListener('click',e=>{const select=e.target.closest('[data-select]');if(select){toggleSelection(Number(select.dataset.select),select.checked);return;}const details=e.target.closest('[data-detail]');if(details)viewDetail(Number(details.dataset.detail));});
  $('selectionBar').addEventListener('click',e=>{if(e.target.closest('#clearSelection')){selected.clear();renderAll();}if(e.target.closest('#compareBtn'))showCompare(selectedRecords());});
  $('exportBtn').addEventListener('click',()=>exportModal());
- $('helpBtn').addEventListener('click',()=>showModal(modalShell('使用指南','AUTOKING · Vehicle Bulletin Database',`<div class="help-content"><h3>① 车辆查询</h3><p>输入 <code>KV100</code>、<code>QL1120AJMA</code>、<code>4HK1</code> 等关键词；多个关键词用空格分隔。可同时使用车型、轴距、总质量、驱动方式以及高级筛选。</p><h3>② 查看详情和相近配置</h3><p>点击“查看详情”即可看到车辆技术参数、标配、选配、公告信息和最多5条相近配置推荐。</p><h3>③ 对比配置</h3><p>勾选2–3条公告，点击底部“开始对比”。支持仅显示差异并导出中英文对比表。</p><h3>④ 导出中英文 Excel</h3><p>可导出完整中文/英文参数表、包含基本身份信息、主要技术参数及全部标准配置的英文客户表。英文翻译不确定的中文会标记 <code>Original Chinese — review</code>，请对外发送前校对。</p><h3>⑤ 分享筛选结果</h3><p>点击“分享当前查询”复制筛选链接，同事打开后将看到相同的查询条件。</p><p class="warn">公开链接无需登录，技术资料可被外部访问或下载。原始 Excel 中的人员、OpenID 与工作流程字段不在发布数据中。历史公告是否有效需要进一步核实。</p></div>`,'sm'),'help'));
+ $('helpBtn').onclick=()=>showModal(modalShell('使用指南','AUTOKING · V3.0',`<div class="help-content">
+    <h3>查找车辆</h3><p>输入 <code>KV100 3360</code> 等多个关键词，或按发动机、驾驶室等筛选。高级筛选还可以查找已登记过价格的配置。</p>
+    <h3>收藏和最近浏览</h3><p>点星标收藏，再点一次取消。打开详情后会记录最近浏览的 100 个配置，重复浏览会置顶。可单独移除，也可一键清空。收藏、浏览和价格均按整车或底盘、公告型号、结构区分号分别保存到当前浏览器。</p>
+    <h3>测算海运</h3><p>点击列表中的单车体积或详情中的海运测算。核对长、宽、高、重量，输入台数和每立方米运价。箱型按单车水平直入测算，预留量按长、宽、高分别扣减。门洞或箱内任一方向不足都会显示差额。</p>
+    <h3>询价备份</h3><p>在详情中登记价格。换设备或清除浏览器数据前，使用询价备份下载 JSON 文件。备份范围为询价记录。</p>
+    <h3>对比和导出</h3><p>勾选 2 至 3 辆车对比。导出时优先使用已选择的配置。英文客户表包含基础信息、技术参数和标准配置，标有 Original Chinese — review 的描述需要人工核对。</p>
+    <h3>分享查询</h3><p>在车辆查询页复制搜索条件。分享链接和技术表均不含本地询价、收藏及浏览记录。</p>
+    </div>`,'sm'),'help');
  $('shareBtn').addEventListener('click',()=>{saveHash();if(location.protocol==='file:'){toast('当前为本地文件；上传到网站后即可分享查询链接');return;}copyText(location.href);});
  $('overlay').addEventListener('click',closeLayer);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden)closeLayer();});
- $('drawerContent').addEventListener('change',e=>{if(e.target.id==='showMissing'){showAllFields=e.target.checked;drawDetail();}});
- $('drawerContent').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return closeLayer();const copy=e.target.closest('[data-copy]');if(copy)return copySpec(byIndex.get(Number(copy.dataset.copy)));const cmp=e.target.closest('[data-single-compare]');if(cmp){const id=Number(cmp.dataset.singleCompare);if(selected.has(id))selected.delete(id);else if(selected.size<3)selected.add(id);else return toast('最多对比3条公告');drawDetail();renderAll();return;}const exp=e.target.closest('[data-single-export]');if(exp)return exportModal([byIndex.get(Number(exp.dataset.singleExport))]);const detail=e.target.closest('[data-recommend-detail]');if(detail)return viewDetail(Number(detail.dataset.recommendDetail));const rec=e.target.closest('[data-recommend-compare]');if(rec){return showCompare([detailRecord,byIndex.get(Number(rec.dataset.recommendCompare))]);}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!freightDialog.open&&!$('overlay').hidden)closeLayer();});
+ $('drawerContent').addEventListener('change',e=>{if(e.target.id==='showMissing'){showAllFields=e.target.checked;$('specSections').innerHTML=detailSections(detailRecord);}});
+ $('drawerContent').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return closeLayer();const copy=e.target.closest('[data-copy]');if(copy)return copySpec(byIndex.get(Number(copy.dataset.copy)));const cmp=e.target.closest('[data-single-compare]');if(cmp){const id=Number(cmp.dataset.singleCompare);if(selected.has(id))selected.delete(id);else if(selected.size<3)selected.add(id);else return toast('最多对比3条公告');cmp.textContent=selected.has(id)?'移出对比':'加入对比';renderAll();return;}const exp=e.target.closest('[data-single-export]');if(exp)return exportModal([byIndex.get(Number(exp.dataset.singleExport))]);const detail=e.target.closest('[data-recommend-detail]');if(detail)return viewDetail(Number(detail.dataset.recommendDetail));const rec=e.target.closest('[data-recommend-compare]');if(rec){return showCompare([detailRecord,byIndex.get(Number(rec.dataset.recommendCompare))]);}});
  $('modalContent').addEventListener('change',e=>{if(e.target.id==='diffToggle'){diffOnly=e.target.checked;drawCompare();}});
  $('modalContent').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return closeLayer();if(e.target.closest('[data-export-compare]'))return buildExport('compare',window.__compareRecords);if(e.target.closest('[data-download]')){const type=document.querySelector('input[name="exportType"]:checked');if(!type){toast('请选择导出方式');return;}const kind=type.value;const forced=window.__forcedExport;const btn=e.target.closest('[data-download]');btn.disabled=true;btn.textContent='正在生成文件...';setTimeout(async()=>{try{await buildExport(kind,forced);}catch(err){console.error(err);toast('导出失败：'+err.message);}finally{btn.disabled=false;btn.textContent='生成 Excel 文件 ↓';}},25);}});
 }
-function init(){loadHash();$('metricRecords').textContent=records.length.toLocaleString('zh-CN');$('metricSeries').textContent=new Set(records.map(r=>r.D)).size;$('metricModels').textContent=new Set(records.map(r=>r.J)).size;$('versionInfo').textContent='庆铃 413 批 · '+records.length.toLocaleString()+' 条记录';initEvents();renderAll(true);}
+function init() {
+  setupPersonal();
+  loadHash();
+  if (Object.entries(filterSelects).some(([key,select])=>qState.filters[key] && $('advancedDetails').contains(select))) {
+    toggleAdvanced(true);
+  }
+  $('metricRecords').textContent=fmtNumber(records.length);
+  $('metricSeries').textContent=new Set(records.map(r=>r.D)).size;
+  $('metricModels').textContent=new Set(records.map(r=>r.J)).size;
+  initEvents();
+  renderAll(true);
+}
 init();
 })();
 
